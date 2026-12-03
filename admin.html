@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>투표 관리자</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#17202c;--mut:#5b6676;--line:#dfe4ec;--main:#2346c8;--acc:#e2553d;--soft:#eef3ff;--s:#2346c8;--p:#c2410c;--t:#6d3fb0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:4px 0 12px}h2{font-size:18px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--main);color:#fff;border-color:var(--main)}.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+input{min-height:42px;font:inherit;font-size:16px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);width:100%}
+label{display:block;font-weight:700;margin:10px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--soft);border-radius:12px;padding:12px}.stat b{display:block;font-size:26px;font-weight:900}
+.stat .mut{font-size:13px}
+.mut{color:var(--mut)}.small{font-size:13px}.warn{color:var(--acc);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{font-size:13px;color:var(--mut);position:sticky;top:0;background:#fff}
+tr.inv td{color:#9aa3b0;text-decoration:line-through}tr.inv td:last-child{text-decoration:none}
+.y{color:var(--main);font-weight:700}.n{color:var(--acc);font-weight:700}
+.scroll{overflow:auto;max-height:520px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft);color:var(--main)}
+.test{background:#fff1ed;color:var(--acc)}
+#msg{min-height:1.4em}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>스마트폰 수거 찬반투표 · 관리자</h1>
+
+  <div class="card" id="loginBox">
+    <h2>관리자 로그인</h2>
+    <form id="loginForm">
+      <label for="em">이메일</label><input id="em" type="email" autocomplete="username" required>
+      <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" required>
+      <div class="row" style="margin-top:12px"><button class="btn pri" type="submit">로그인</button><span id="loginErr" class="warn small"></span></div>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <div class="card row" style="justify-content:space-between">
+      <div class="row"><button class="btn on" id="mReal">본투표</button><button class="btn" id="mTest">테스트</button><span id="modeTag" class="tag">본투표 데이터</span></div>
+      <div class="row"><span class="small mut" id="whoami"></span><button class="btn" id="logout">로그아웃</button></div>
+    </div>
+
+    <div class="card">
+      <h2>실시간 집계 <span class="small mut">(무효 표시한 표는 제외)</span></h2>
+      <div class="grid" id="sum"></div>
+      <p class="small mut" style="margin-top:10px">반영 비율: 학부모 40% · 학생 30% · 교직원 30%. 공개 페이지에는 투표 기간 동안 참여 인원만 보입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>작업</h2>
+      <div class="row">
+        <button class="btn pri" id="csv">엑셀(CSV) 내려받기</button>
+        <button class="btn" id="pubP">잠정 결과 공개</button>
+        <button class="btn" id="pubF">확정 결과 공개</button>
+        <button class="btn" id="unpub">결과 공개 취소</button>
+        <button class="btn" id="sync">참여 인원 다시 맞추기</button>
+      </div>
+      <p id="pubState" class="small mut" style="margin-top:8px"></p>
+      <p id="msg" class="small"></p>
+      <details style="margin-top:10px"><summary class="warn">투표 기록 전체 삭제 (파기)</summary>
+        <p class="small">현재 보고 있는 데이터(<b id="delMode">본투표</b>)의 투표 기록과 참여 인원을 모두 지웁니다. 되돌릴 수 없습니다. 확인을 위해 아래에 <b>삭제</b>라고 입력하세요.</p>
+        <div class="row"><input id="delTxt" style="max-width:160px" autocomplete="off"><button class="btn acc" id="del">전체 삭제</button></div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>투표 기록</h2>
+        <div class="row"><button class="btn on" data-g="s">학생</button><button class="btn" data-g="p">학부모</button><button class="btn" data-g="t">교직원</button></div></div>
+      <p class="small mut">학적과 대조해 가명·오타·중복이면 <b>무효</b>에 체크하세요. 체크는 바로 저장됩니다.</p>
+      <div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+{
+firebase.initializeApp({apiKey:"AIzaSyB-qY0sxRL1jgdD9GjOCHJH6SKGMQcHvp8",authDomain:"eonnam-rules-2027.firebaseapp.com",databaseURL:"https://eonnam-rules-2027-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"eonnam-rules-2027",storageBucket:"eonnam-rules-2027.firebasestorage.app",messagingSenderId:"46006532841",appId:"1:46006532841:web:54a3cd265f3a7b1988ce78"});
+const auth=firebase.auth(),db=firebase.database();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W={p:.4,s:.3,t:.3},GN={s:'학생',p:'학부모',t:'교직원'};
+const pct=x=>(Math.round(x*1000)/10).toFixed(1);
+let SUF='',data={s:{},p:{},t:{}},tab='s',ref=null,results=null;
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className='small '+(bad?'warn':'')};
+
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';
+  try{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)}
+  catch(err){$('loginErr').textContent='로그인 실패: 이메일 또는 비밀번호를 확인하세요.'}};
+$('logout').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(u=>{$('loginBox').hidden=!!u;$('app').hidden=!u;if(u){$('whoami').textContent=u.email;listen()}else if(ref){ref.off();ref=null}});
+
+function listen(){
+  if(ref)ref.off();
+  ref=db.ref('ballots'+SUF);
+  ref.on('value',s=>{data=Object.assign({s:{},p:{},t:{}},s.val()||{});draw()},err=>say('읽기 권한이 없습니다. 보안 규칙의 UID를 확인하세요.',true));
+  db.ref('results').on('value',s=>{results=s.val();pubState()});
+}
+function tally(){
+  const T={};let w=0;
+  for(const g of ['s','p','t']){const rows=Object.values(data[g]||{});const v=rows.filter(r=>!r.invalid);
+    T[g]={all:rows.length,inv:rows.length-v.length,y:v.filter(r=>r.choice==='y').length,n:v.filter(r=>r.choice==='n').length};
+    const N=T[g].y+T[g].n;T[g].rate=N?T[g].y/N:0;w+=W[g]*T[g].rate}
+  T.w=w;return T;
+}
+function draw(){
+  const T=tally();
+  $('sum').innerHTML=['p','s','t'].map(g=>`<div class="stat"><span class="mut">${GN[g]} (${W[g]*100}%)</span><b>${T[g].all}명</b><span class="small">찬성 <span class="y">${T[g].y}</span> · 반대 <span class="n">${T[g].n}</span> · 무효 ${T[g].inv}</span><div class="small mut">찬성률 ${pct(T[g].rate)}%</div></div>`).join('')+
+    `<div class="stat" style="background:#17202c;color:#fff"><span style="opacity:.8;font-size:13px">반영 비율 적용 찬성</span><b>${pct(T.w)}%</b><span class="small" style="opacity:.8">반대 ${pct(1-T.w)}%</span></div>`;
+  const cols=tab==='s'?['학번','이름']:tab==='p'?['자녀 학년-반','자녀 이름','보호자']:['이름'];
+  $('th').innerHTML=`<tr><th>#</th>${cols.map(c=>`<th>${c}</th>`).join('')}<th>찬반</th><th>투표 시각</th><th>무효</th></tr>`;
+  const rows=Object.entries(data[tab]||{}).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0));
+  $('tb').innerHTML=rows.length?rows.map(([k,r],i)=>{const c=tab==='s'?[r.id,r.name]:tab==='p'?[r.id,r.name,r.guardian]:[r.name];
+    return `<tr class="${r.invalid?'inv':''}"><td>${i+1}</td>${c.map(x=>`<td>${esc(x)}</td>`).join('')}<td class="${r.choice}">${r.choice==='y'?'찬성':'반대'}</td><td>${r.ts?new Date(r.ts).toLocaleString('ko-KR'):''}</td><td><input type="checkbox" data-k="${esc(k)}" ${r.invalid?'checked':''} style="width:22px;min-height:22px"></td></tr>`}).join('')
+    :`<tr><td colspan="9" class="mut">아직 투표가 없습니다.</td></tr>`;
+  $('tb').querySelectorAll('input[type=checkbox]').forEach(cb=>cb.onchange=()=>{
+    db.ref(`ballots${SUF}/${tab}/${cb.dataset.k}/invalid`).set(cb.checked?true:null).catch(()=>say('저장하지 못했습니다.',true))});
+  $('pubP').disabled=$('pubF').disabled=$('unpub').disabled=!!SUF;
+}
+function pubState(){$('pubState').textContent=results?`현재 공개 중: ${results.status==='final'?'확정 결과':'잠정 결과'} (${new Date(results.at).toLocaleString('ko-KR')})`:'현재 공개된 결과 없음 (공개 페이지에는 마감 후 "집계 중"으로 표시)'}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tab=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+function mode(test){SUF=test?'_test':'';$('mReal').classList.toggle('on',!test);$('mTest').classList.toggle('on',test);
+  $('modeTag').textContent=test?'테스트 데이터':'본투표 데이터';$('modeTag').className='tag'+(test?' test':'');$('delMode').textContent=test?'테스트':'본투표';say('');listen()}
+$('mReal').onclick=()=>mode(false);$('mTest').onclick=()=>mode(true);
+
+function publish(status){const T=tally();
+  return db.ref('results').set({status,at:firebase.database.ServerValue.TIMESTAMP,
+    s:{y:T.s.y,n:T.s.n},p:{y:T.p.y,n:T.p.n},t:{y:T.t.y,n:T.t.n},invalid:{s:T.s.inv,p:T.p.inv,t:T.t.inv}})
+    .then(()=>say(status==='final'?'확정 결과를 공개했습니다.':'잠정 결과를 공개했습니다.')).catch(()=>say('공개하지 못했습니다.',true))}
+$('pubP').onclick=()=>publish('provisional');
+$('pubF').onclick=()=>publish('final');
+$('unpub').onclick=()=>db.ref('results').remove().then(()=>say('결과 공개를 취소했습니다.'));
+$('sync').onclick=()=>{const T=tally();db.ref('counts'+SUF).set({s:T.s.all,p:T.p.all,t:T.t.all}).then(()=>say('참여 인원을 실제 투표 수에 맞췄습니다.')).catch(()=>say('맞추지 못했습니다.',true))};
+$('del').onclick=async()=>{if($('delTxt').value.trim()!=='삭제')return say('확인란에 "삭제"라고 입력하세요.',true);
+  try{await db.ref('ballots'+SUF).remove();await db.ref('counts'+SUF).remove();$('delTxt').value='';say('투표 기록과 참여 인원을 모두 삭제했습니다.')}catch(_){say('삭제하지 못했습니다.',true)}};
+$('csv').onclick=()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const L=[['구분','학번/자녀 학년-반','이름(학부모는 자녀)','보호자','찬반','투표 시각','무효'].map(q).join(',')];
+  for(const g of ['s','p','t'])for(const r of Object.values(data[g]||{}).sort((a,b)=>(a.ts||0)-(b.ts||0)))
+    L.push([GN[g],r.id||'',r.name,r.guardian||'',r.choice==='y'?'찬성':'반대',r.ts?new Date(r.ts).toLocaleString('ko-KR'):'',r.invalid?'무효':''].map(q).join(','));
+  const blob=new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`투표기록${SUF?'_테스트':''}_${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();
+};
+}
+</script>
+</body>
+</html>

@@ -339,21 +339,26 @@ table.ct td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}t
 
 
 
-<script>
-{
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>{
 const VOTE_START=new Date('2026-12-16T00:00:00+09:00'),VOTE_END=new Date('2026-12-18T23:59:59+09:00');
 const W={p:.4,s:.3,t:.3};
 const OP_START='2026-12-03'; // 가정통신문 발송일 — 의견 수렴 기간(OP_DAYS일)이 자동 계산됩니다
 const OP_DAYS=6;
+const ROSTER={s:null,p:null,t:null}; // 재적 인원(숫자)을 넣으면 참여율(%)이 함께 표시됩니다
+const PHONE='02-6219-7440';
+firebase.initializeApp({apiKey:"AIzaSyB-qY0sxRL1jgdD9GjOCHJH6SKGMQcHvp8",authDomain:"eonnam-rules-2027.firebaseapp.com",databaseURL:"https://eonnam-rules-2027-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"eonnam-rules-2027",storageBucket:"eonnam-rules-2027.firebasestorage.app",messagingSenderId:"46006532841",appId:"1:46006532841:web:54a3cd265f3a7b1988ce78"});
+const db=firebase.database();
 const md=d=>`${d.getMonth()+1}. ${d.getDate()}.(${'일월화수목금토'[d.getDay()]})`;
 function opLabel(){if(!OP_START)return '가정통신문 발송일부터 '+OP_DAYS+'일';const a=new Date(OP_START+'T00:00:00+09:00'),b=new Date(a);b.setDate(a.getDate()+OP_DAYS-1);return md(a)+' ~ '+md(b)}
-function autoPhase(){const n=new Date();if(n>VOTE_END)return 'closed';if(n>=VOTE_START)return 'vote';if(OP_START){const a=new Date(OP_START+'T00:00:00+09:00'),b=new Date(a);b.setDate(a.getDate()+OP_DAYS);if(n>=b)return 'wait'}return 'opinion'}
-const G={s:{n:'학생',ico:'🎒',c:'var(--s)',hint:'학번과 이름을 입력해 주세요'},p:{n:'학부모',ico:'🏠',c:'var(--p)',hint:'자녀 학년·반·이름과 보호자 이름을 입력해 주세요'},t:{n:'교직원',ico:'🏫',c:'var(--t)',hint:'이름을 입력해 주세요'}};
-const ROSTER={s:840,p:840,t:75}; // 예시 재적 인원
-const DEMO={s:{y:120,n:380},p:{y:410,n:150},t:{y:55,n:8}}; // 예시 수치
-const votes={s:{y:0,n:0},p:{y:0,n:0},t:{y:0,n:0}};const used={s:new Set(),p:new Set(),t:new Set()};
-const q=location.search.replace('?','');
-let who=['s','p','t'].includes(q)?q:'';
+const G={s:{n:'학생',ico:'🎒',c:'var(--s)'},p:{n:'학부모',ico:'🏠',c:'var(--p)'},t:{n:'교직원',ico:'🏫',c:'var(--t)'}};
+const qs=location.search.replace('?','').split('&');
+let who=['s','p','t'].find(k=>qs.includes(k))||'';
+const TEST=qs.includes('test');
+const SUF=TEST?'_test':'';
+let results=null,counts={s:0,p:0,t:0};
+function autoPhase(){const n=new Date();if(TEST)return 'vote';if(n>VOTE_END)return results&&results.status==='final'?'final':'closed';if(n>=VOTE_START)return 'vote';if(OP_START){const a=new Date(OP_START+'T00:00:00+09:00'),b=new Date(a);b.setDate(a.getDate()+OP_DAYS);if(n>=b)return 'wait'}return 'opinion'}
 let phase=autoPhase();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -365,9 +370,9 @@ function hero(){
   const m={opinion:['지금은 의견 수렴 기간입니다','D-'+d,'투표까지 '+d+'일 남았습니다','의견 제출은 '+opLabel()+', 투표는 받으신 같은 링크로 합니다.'],
     wait:['의견 수렴이 마감되었습니다','D-'+d,'투표까지 '+d+'일 남았습니다','투표 시작일 아침에 같은 링크를 다시 보내 드립니다.'],
     vote:['찬반투표 진행 중','투표 중','12. 18.(금) 자정까지','받으신 링크에서 지금 바로 투표하세요.'],
-    closed:['투표가 마감되었습니다','마감','잠정 결과 공개','학적 확인 후 확정 결과를 공개합니다.'],
+    closed:['투표가 마감되었습니다','마감',results?'잠정 결과 공개':'집계 중입니다','학적 확인 후 확정 결과를 공개합니다.'],
     final:['확정 결과가 공개되었습니다','확정','최종 결과 공개','결과는 학교운영위원회 심의 자료로 쓰입니다.']}[phase];
-  $('nowChip').textContent=m[0];$('bD').textContent=m[1];$('bT').textContent=m[2];$('bN').textContent=m[3];
+  $('nowChip').textContent=TEST?'테스트 모드 (실제 투표에 반영되지 않습니다)':m[0];$('bD').textContent=m[1];$('bT').textContent=m[2];$('bN').textContent=m[3];
   const op=phase==='opinion';$('opBtn').toggleAttribute('disabled',!op);$('opBtn').classList.toggle('pri',op);$('opBtn').classList.toggle('ghost',!op);
   $('opBtn').onclick=e=>{if(!op)e.preventDefault()};$('opBtn').textContent=op?'의견 제출하기 (구글폼)':'의견 수렴이 마감되었습니다';
 }
@@ -375,20 +380,20 @@ function steps(){
   const S=[['opinion',opLabel(),'개정(안) 3주체 의견 수렴','학생·학부모·교직원'],['wait','12. 9. ~ 12. 15.','의견 반영 · 최종(안) 마련','제·개정 위원회'],['vote','12. 16.(수)~18.(금)','스마트폰 수거 찬반투표','학생·학부모·교직원',1],['closed','12. 18. 이후','학적 확인 · 확정 결과 공개','생활인권부'],['final','2026. 12.~2027. 2.','학교발전협의회(제·개정 및 세부 실행 방안 논의), 최종(안) 3일 이상 사전 예고 후 학교운영위원회 심의','학교발전협의회 · 학교운영위원회'],['x','2027. 2.','학교규정 개정 확정 및 공포','학교장'],['x','2027. 2.','시행 안내 및 준비','생활인권부'],['x','2027. 3. 2.~','시행','2027학년도부터 적용']];
   $('steps').innerHTML=S.map(s=>`<li class="${s[4]?'v ':''}${s[0]===phase?'on':''}"><time>${s[1]}</time><span><b>${s[2]}</b>${s[0]===phase?' <span class="tag'+(s[4]?' v':'')+'">지금</span>':''}<span class="who">${s[3]}</span></span></li>`).join('');
 }
-function head(g){return `<div class="vhead" style="background:${G[g].c}">${G[g].ico} ${G[g].n}용 투표<small>이 화면은 ${G[g].n}용입니다. ${Object.keys(G).filter(k=>k!==g).map(k=>G[k].n).join('·')} 분들은 각자 구분에 맞는 링크로 참여해 주세요.</small></div>`}
+function head(g){return `<div class="vhead" style="background:${G[g].c}">${G[g].ico} ${G[g].n}용 투표${TEST?' · 테스트':''}<small>이 화면은 ${G[g].n}용입니다. ${Object.keys(G).filter(k=>k!==g).map(k=>G[k].n).join('·')} 분들은 각자 구분에 맞는 링크로 참여해 주세요.</small></div>`}
 const opts=(a,b,suf)=>Array.from({length:b-a+1},(_,i)=>`<option value="${a+i}">${a+i}${suf}</option>`).join('');
 function fields(g){
   if(g==='s')return `<label for="f1">학번 (5자리, 예: 10315)</label><input id="f1" inputmode="numeric" maxlength="5" autocomplete="off"><label for="f2">이름</label><input id="f2" autocomplete="off">`;
   if(g==='p')return `<div class="row2"><div><label for="f3">자녀 학년</label><select id="f3">${opts(1,3,'학년')}</select></div><div><label for="f4">자녀 반</label><select id="f4">${opts(1,12,'반')}</select></div></div><label for="f1">자녀 이름</label><input id="f1" autocomplete="off"><label for="f2">보호자(본인) 이름</label><input id="f2" autocomplete="off"><p class="small" style="margin-top:10px">학부모 투표는 <b>자녀 1명당 1표</b>입니다. 자녀가 2명 이상이면 자녀별로 각각 투표해 주세요. 한 자녀에 대해 보호자 중 <b>한 분만</b> 투표하실 수 있습니다.</p>`;
   return `<label for="f2">이름</label><input id="f2" autocomplete="off">`;
 }
-let choice=null,pending=null;
+let choice=null,pending=null,busy=false;
 function voteArea(){
   const A=$('voteArea');
   if(!who){A.innerHTML=`<div class="card"><p><b>투표는 받으신 링크로 참여해 주세요.</b></p><p class="mut">학생용·학부모용·교직원용 링크가 학교 문자, 담임교사, 메신저로 발송됩니다.</p></div>`;return}
   let body;
   if(phase==='opinion'||phase==='wait')body=`<p><b>투표는 12. 16.(수)에 열립니다.</b></p><p class="mut">지금 열어 보신 이 링크 그대로 투표하시면 됩니다. 시작일 아침에 다시 안내해 드립니다.</p>${fields(who).replace(/<input/g,'<input disabled').replace(/<select/g,'<select disabled')}<div class="yn"><button disabled>찬성</button><button disabled>반대</button></div>`;
-  else if(phase==='vote')body=`<p class="warn">반드시 실명으로 정확히 입력해 주세요. 가명·오타·중복 투표는 학적 확인 후 집계에서 제외됩니다.</p>${fields(who)}<p style="margin-top:16px"><b>스마트폰 수거 개정(안)에 찬성하십니까?</b> <a href="#draft" class="small">개정안 다시 보기</a></p><div class="yn"><button id="yY" aria-pressed="false">찬성</button><button id="yN" aria-pressed="false">반대</button></div><div class="err" id="err"></div><button class="btn acc" style="width:100%;margin-top:8px" id="go">투표하기</button><p class="small mut" style="margin-top:12px">입력하신 정보는 본인 확인에만 사용되며, 확인 담당자 외에는 열람할 수 없고 확정 결과 공개 후 즉시 파기됩니다.</p>`;
+  else if(phase==='vote')body=`${TEST?'<p class="warn">테스트 모드입니다. 여기서 한 투표는 실제 결과에 들어가지 않습니다.</p>':''}<p class="warn">반드시 실명으로 정확히 입력해 주세요. 가명·오타·중복 투표는 학적 확인 후 집계에서 제외됩니다.</p>${fields(who)}<p style="margin-top:16px"><b>스마트폰 수거 개정(안)에 찬성하십니까?</b> <a href="#draft" class="small">개정안 다시 보기</a></p><div class="yn"><button id="yY" aria-pressed="false">찬성</button><button id="yN" aria-pressed="false">반대</button></div><div class="err" id="err"></div><button class="btn acc" style="width:100%;margin-top:8px" id="go">투표하기</button><p class="small mut" style="margin-top:12px">입력하신 정보는 본인 확인에만 사용되며, 확인 담당자 외에는 열람할 수 없고 확정 결과 공개 후 즉시 파기됩니다.</p>`;
   else body=`<p><b>투표가 마감되었습니다.</b></p><p class="mut">결과는 아래에서 확인하실 수 있습니다.</p>`;
   A.innerHTML=`<div class="vbox">${head(who)}<div class="vbody">${body}</div></div>`;
   if(phase==='vote'){choice=null;
@@ -397,33 +402,48 @@ function voteArea(){
 }
 const NAME=/^[가-힣]{2,5}$/;
 function check(){
-  const e=$('err'),v=id=>($(id)?.value||'').replace(/\s/g,'');let key,info;
+  const e=$('err'),v=id=>($(id)?.value||'').replace(/\s/g,'');let key,info,rec;
   const n2=v('f2');
   if(who==='s'){const sn=v('f1');if(!/^[1-3](0[1-9]|1[0-5])(0[1-9]|[1-4][0-9])$/.test(sn))return e.textContent='학번 5자리를 정확히 입력해 주세요. (예: 1학년 3반 15번 → 10315)';
-    if(!NAME.test(n2))return e.textContent='이름은 한글 2~5자 실명으로 입력해 주세요.';key=sn;info=`학번 ${sn} · ${n2}`}
+    if(!NAME.test(n2))return e.textContent='이름은 한글 2~5자 실명으로 입력해 주세요.';key=sn;info=`학번 ${sn} · ${n2}`;rec={id:sn,name:n2}}
   else if(who==='p'){const c=v('f1');if(!NAME.test(c))return e.textContent='자녀 이름을 한글 실명으로 입력해 주세요.';if(!NAME.test(n2))return e.textContent='보호자 이름을 한글 실명으로 입력해 주세요.';
-    key=$('f3').value+'-'+$('f4').value+'-'+c;info=`자녀 ${$('f3').value}학년 ${$('f4').value}반 ${c} · 보호자 ${n2}`}
-  else{if(!NAME.test(n2))return e.textContent='이름은 한글 2~5자 실명으로 입력해 주세요.';key=n2;info=n2}
+    const gc=$('f3').value+'-'+$('f4').value;key=gc+'-'+c;info=`자녀 ${$('f3').value}학년 ${$('f4').value}반 ${c} · 보호자 ${n2}`;rec={id:gc,name:c,guardian:n2}}
+  else{if(!NAME.test(n2))return e.textContent='이름은 한글 2~5자 실명으로 입력해 주세요.';key=n2;info=n2;rec={name:n2}}
   if(!choice)return e.textContent='찬성 또는 반대를 선택해 주세요.';
-  if(used[who].has(key))return e.innerHTML='이미 투표가 완료된 정보입니다.<br>본인이 투표하지 않았다면 생활인권부(☎ 02-6219-7440)로 알려 주세요.';
-  e.textContent='';pending={key};
+  e.textContent='';pending={key,rec};
   $('mBody').innerHTML=`<p>${esc(G[who].n)} · ${esc(info)}</p><p class="big" style="color:${choice==='y'?'var(--main)':'var(--acc)'}">${choice==='y'?'찬성':'반대'}</p><p>위 이름이 <b>실명</b>이 맞습니까?</p>`;
   $('modal').classList.add('show');$('mYes').focus();
 }
 $('mNo').onclick=()=>$('modal').classList.remove('show');
-$('mYes').onclick=()=>{used[who].add(pending.key);votes[who][choice]++;$('modal').classList.remove('show');
-  $('voteArea').querySelector('.vbody').innerHTML=`<div class="done"><div class="ok">✅</div><h3>투표가 완료되었습니다</h3><p class="mut">참여해 주셔서 감사합니다. 결과는 12. 18. 마감 후 공개됩니다.</p>${who==='p'?'<button class="btn ghost" id="again">다른 자녀로 한 번 더 투표하기</button>':''}</div>`;
-  if($('again'))$('again').onclick=voteArea;stats()};
+$('mYes').onclick=async()=>{
+  if(busy)return;busy=true;$('mYes').disabled=true;$('mYes').textContent='제출 중…';
+  const data=Object.assign({},pending.rec,{choice,ts:firebase.database.ServerValue.TIMESTAMP});
+  try{
+    await db.ref('ballots'+SUF+'/'+who+'/'+pending.key).set(data);
+    try{await db.ref('counts'+SUF+'/'+who).transaction(c=>(c||0)+1)}catch(_){}
+    $('modal').classList.remove('show');
+    $('voteArea').querySelector('.vbody').innerHTML=`<div class="done"><div class="ok">✅</div><h3>투표가 완료되었습니다</h3><p class="mut">참여해 주셔서 감사합니다. 결과는 12. 18. 마감 후 공개됩니다.</p>${who==='p'?'<button class="btn ghost" id="again">다른 자녀로 한 번 더 투표하기</button>':''}</div>`;
+    if($('again'))$('again').onclick=voteArea;
+  }catch(err){
+    $('modal').classList.remove('show');
+    const denied=String(err&&err.code||err).toLowerCase().includes('permission');
+    const n=new Date();
+    $('err').innerHTML=denied&&(TEST||(n>=VOTE_START&&n<=VOTE_END))?`이미 투표가 완료된 정보입니다.<br>본인이 투표하지 않았다면 생활인권부(☎ ${PHONE})로 알려 주세요.`:(denied?'투표 기간이 아닙니다.':'인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+  }finally{busy=false;$('mYes').disabled=false;$('mYes').textContent='제출하기'}
+};
 function stats(){
-  const S=$('statArea');const live=phase==='vote'||phase==='opinion'||phase==='wait';
-  if(live){S.innerHTML=`<h3>주체별 참여율</h3><p class="small mut">투표 기간에는 참여율만 공개합니다. 찬반 결과는 마감 후 공개됩니다.</p><div class="bars">${['s','p','t'].map(g=>{const c=votes[g].y+votes[g].n,r=Math.min(1,c/ROSTER[g]);return `<div class="bar"><div class="lab"><span>${G[g].ico} ${G[g].n}</span><span>${pct(r)}% <span class="mut small">(${c}명)</span></span></div><div class="tr"><i style="width:${pct(r)}%;background:${G[g].c}"></i></div></div>`}).join('')}</div><p class="small mut" style="margin-top:10px">시안의 재적 인원(학생 840, 학부모 840, 교직원 75)은 예시입니다.</p>`;return}
-  const d=['s','p','t'].map(g=>votes[g].y+votes[g].n?votes[g]:DEMO[g]);const R={};['s','p','t'].forEach((g,i)=>R[g]=d[i].y/(d[i].y+d[i].n));
-  const yes=W.p*R.p+W.s*R.s+W.t*R.t;
-  S.innerHTML=`<h3>${phase==='final'?'확정 결과':'잠정 결과'} <span class="tag ${phase==='final'?'':'v'}">${phase==='final'?'학적 확인 완료':'학적 확인 전'}</span></h3>
-  <p class="mut small">반영 비율 적용: 학부모 40% + 학생 30% + 교직원 30%</p>
-  <div style="display:flex;gap:24px;flex-wrap:wrap;margin:12px 0"><div><div class="mut small">찬성 환산</div><div class="big" style="color:var(--main)">${pct(yes)}%</div></div><div><div class="mut small">반대 환산</div><div class="big" style="color:var(--acc)">${pct(1-yes)}%</div></div></div>
-  <div class="bars">${['p','s','t'].map(g=>{const i=['s','p','t'].indexOf(g);return `<div class="bar"><div class="lab"><span>${G[g].ico} ${G[g].n} <span class="mut small">(${W[g]*100}%)</span></span><span>찬성 ${pct(R[g])}% · 반대 ${pct(1-R[g])}%</span></div><div class="yesno"><i style="width:${pct(R[g])}%;background:var(--main)"></i><i style="width:${pct(1-R[g])}%;background:var(--acc)"></i></div><div class="small mut">${d[i].y+d[i].n}명 참여</div></div>`}).join('')}</div>
-  ${phase==='final'?'<p class="small" style="margin-top:12px">무효표(가명·오타·중복) <b>○건</b> 제외</p>':''}<p class="small mut" style="margin-top:8px">시안의 결과 수치는 예시입니다.</p>`;
+  const S=$('statArea');
+  if(phase==='closed'||phase==='final'){
+    if(!results){S.innerHTML=`<h3>결과 집계 중</h3><p class="mut">투표가 마감되었습니다. 잠정 결과를 곧 공개합니다.</p>`;return}
+    const R={},N={};['s','p','t'].forEach(g=>{const r=results[g]||{y:0,n:0};N[g]=(r.y||0)+(r.n||0);R[g]=N[g]?r.y/N[g]:0});
+    const yes=W.p*R.p+W.s*R.s+W.t*R.t,fin=results.status==='final';
+    const inv=results.invalid||{};const invN=(inv.s||0)+(inv.p||0)+(inv.t||0);
+    S.innerHTML=`<h3>${fin?'확정 결과':'잠정 결과'} <span class="tag ${fin?'':'v'}">${fin?'학적 확인 완료':'학적 확인 전'}</span></h3>
+    <p class="mut small">반영 비율 적용: 학부모 40% + 학생 30% + 교직원 30%</p>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;margin:12px 0"><div><div class="mut small">찬성 환산</div><div class="big" style="color:var(--main)">${pct(yes)}%</div></div><div><div class="mut small">반대 환산</div><div class="big" style="color:var(--acc)">${pct(1-yes)}%</div></div></div>
+    <div class="bars">${['p','s','t'].map(g=>`<div class="bar"><div class="lab"><span>${G[g].ico} ${G[g].n} <span class="mut small">(${W[g]*100}%)</span></span><span>찬성 ${pct(R[g])}% · 반대 ${pct(N[g]?1-R[g]:0)}%</span></div><div class="yesno"><i style="width:${pct(R[g])}%;background:var(--main)"></i><i style="width:${pct(N[g]?1-R[g]:0)}%;background:var(--acc)"></i></div><div class="small mut">${N[g]}명 반영</div></div>`).join('')}</div>
+    ${fin?`<p class="small" style="margin-top:12px">무효표(가명·오타·중복) <b>${invN}건</b> 제외</p>`:''}`;return}
+  S.innerHTML=`<h3>주체별 참여 현황${TEST?' (테스트)':''}</h3><p class="small mut">투표 기간에는 참여 현황만 공개합니다. 찬반 결과는 마감 후 공개됩니다.</p><div class="bars">${['s','p','t'].map(g=>{const c=counts[g]||0,ro=ROSTER[g],r=ro?Math.min(1,c/ro):0;return `<div class="bar"><div class="lab"><span>${G[g].ico} ${G[g].n}</span><span>${ro?pct(r)+'% ':''}<span class="mut small">(${c}명 참여)</span></span></div>${ro?`<div class="tr"><i style="width:${pct(r)}%;background:${G[g].c}"></i></div>`:''}</div>`}).join('')}</div>`;
 }
 function survey(){
   const D=[['교복 착용 필요성',[['학생',77,15,8],['학부모',24,15,62],['교직원',5,10,85]]],['스마트폰 수거 필요성',[['학생',81,14,5],['학부모',12,15,74],['교직원',5,15,80]]]];
@@ -431,6 +451,9 @@ function survey(){
 }
 function render(){$('opPeriod').textContent=opLabel();hero();steps();voteArea();stats()}
 survey();render();
+db.ref('counts'+SUF).on('value',s=>{counts=Object.assign({s:0,p:0,t:0},s.val()||{});if(!(phase==='closed'||phase==='final'))stats()},()=>{});
+if(!TEST)db.ref('results').on('value',s=>{results=s.val();const np=autoPhase();if(np!==phase){phase=np;render()}else if(phase==='closed'||phase==='final'){hero();stats()}},()=>{});
+setInterval(()=>{const np=autoPhase();if(np!==phase){phase=np;render()}},60000);
 }
 </script>
 </body>
