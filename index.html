@@ -82,6 +82,7 @@ input,select{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 12
 .yn button{min-height:64px;font-size:20px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;cursor:pointer}
 .yn button[aria-pressed=true]{border-color:var(--main);background:var(--soft);color:var(--main)}
 .err{color:var(--acc);font-size:14px;min-height:1.4em;margin-top:8px}
+.err:not(:empty){background:var(--accs);border:1.5px solid var(--acc);border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.5}
 .bars{display:grid;gap:12px;margin-top:10px}
 .bar .lab{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
 .bar .tr{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:4px}
@@ -311,7 +312,8 @@ table.ct td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}t
 
 <section class="band" id="vote">
   <div class="wrap">
-    <h2>⑥ 스마트폰 수거 찬반투표</h2>
+    <h2 id="voteH">⑥ 스마트폰 수거 찬반투표</h2>
+    <p id="voteTopNote" class="small mut" hidden>개정 취지·경과·개정(안) 전문은 이 아래에서 확인하실 수 있습니다. <a href="#why">아래로 이동</a></p>
     <p><b>12. 16.(수) ~ 12. 18.(금)</b> · 반영 비율 학부모 40% · 학생 30% · 교직원 30%</p>
     <div id="voteArea"></div>
     <div class="card" style="margin-top:18px" id="statArea"></div>
@@ -449,7 +451,18 @@ function survey(){
   const D=[['교복 착용 필요성',[['학생',77,15,8],['학부모',24,15,62],['교직원',5,10,85]]],['스마트폰 수거 필요성',[['학생',81,14,5],['학부모',12,15,74],['교직원',5,15,80]]]];
   $('svy').innerHTML=D.map(([t,rows])=>`<h4>${t}</h4>`+rows.map(r=>`<div class="r"><span>${r[0]}</span><div class="st" role="img" aria-label="${r[0]} 불필요 ${r[1]}%, 보통 ${r[2]}%, 필요 ${r[3]}%"><i style="flex:${r[1]};background:var(--acc)">${r[1]>=9?r[1]+'%':''}</i><i style="flex:${r[2]};background:#b8c2d4;color:#17202c">${r[2]>=9?r[2]+'%':''}</i><i style="flex:${r[3]};background:var(--main)">${r[3]>=9?r[3]+'%':''}</i></div></div>`).join('')).join('');
 }
-function render(){$('opPeriod').textContent=opLabel();hero();steps();voteArea();stats()}
+const voteSec=$('vote'),heroSec=document.querySelector('.hero'),voteHome=voteSec.nextElementSibling;
+function layout(){
+  const top=phase==='vote'||phase==='closed'||phase==='final';
+  if(top&&voteSec.nextElementSibling!==heroSec)heroSec.before(voteSec);
+  if(!top&&voteSec.nextElementSibling!==voteHome)voteHome.before(voteSec);
+  voteSec.style.background=top?'var(--soft)':'';
+  $('voteH').textContent=phase==='vote'?'📮 스마트폰 수거 찬반투표':top?'📊 스마트폰 수거 찬반투표 결과':'⑥ 스마트폰 수거 찬반투표';
+  $('voteTopNote').hidden=!top;
+  const b=heroSec.querySelector('.btns');
+  b.innerHTML=phase==='vote'?'<a class="btn acc" href="#vote">지금 투표하기</a><a class="btn ghost" href="#draft">개정안 보기</a>':top?'<a class="btn pri" href="#vote">결과 보기</a><a class="btn ghost" href="#draft">개정안 보기</a>':'<a class="btn pri" href="#draft">개정안 보기</a><a class="btn ghost" href="#opinion">의견 제출하기</a>';
+}
+function render(){$('opPeriod').textContent=opLabel();layout();hero();steps();voteArea();stats()}
 survey();render();
 db.ref('counts'+SUF).on('value',s=>{counts=Object.assign({s:0,p:0,t:0},s.val()||{});if(!(phase==='closed'||phase==='final'))stats()},()=>{});
 if(!TEST)db.ref('results').on('value',s=>{results=s.val();const np=autoPhase();if(np!==phase){phase=np;render()}else if(phase==='closed'||phase==='final'){hero();stats()}},()=>{});
