@@ -375,7 +375,7 @@ function hero(){
     closed:['투표가 마감되었습니다','마감',results?'잠정 결과 공개':'집계 중입니다','학적 확인 후 확정 결과를 공개합니다.'],
     final:['확정 결과가 공개되었습니다','확정','최종 결과 공개','결과는 학교운영위원회 심의 자료로 쓰입니다.']}[phase];
   $('nowChip').textContent=TEST?'테스트 모드 (실제 투표에 반영되지 않습니다)':m[0];$('bD').textContent=m[1];$('bT').textContent=m[2];$('bN').textContent=m[3];
-  const op=phase==='opinion';$('opBtn').toggleAttribute('disabled',!op);$('opBtn').classList.toggle('pri',op);$('opBtn').classList.toggle('ghost',!op);
+  const op=phase==='opinion';$('opBtn').toggleAttribute('disabled',!op);$('opBtn').classList.toggle('acc',op);$('opBtn').classList.remove('pri');$('opBtn').classList.toggle('ghost',!op);
   $('opBtn').onclick=e=>{if(!op)e.preventDefault()};$('opBtn').textContent=op?'의견 제출하기 (구글폼)':'의견 수렴이 마감되었습니다';
 }
 function steps(){
@@ -468,7 +468,7 @@ function layout(){
   const b=heroSec.querySelector('.btns');
   b.innerHTML=phase==='vote'?'<a class="btn acc" href="#vote">지금 투표하기</a><a class="btn ghost" href="#draft">개정안 보기</a>'
    :voteTop?'<a class="btn pri" href="#vote">결과 보기</a><a class="btn ghost" href="#draft">개정안 보기</a>'
-   :opTop?`<a class="btn acc" href="${FORM}" target="_blank" rel="noopener">의견 제출하기 (구글폼)</a><a class="btn ghost" href="#draft">개정안 보기</a>`
+   :opTop?`<a class="btn pri" href="#draft">개정안 보기</a><a class="btn ghost" href="${FORM}" target="_blank" rel="noopener">의견 제출하기 (구글폼)</a>`
    :'<a class="btn pri" href="#draft">개정안 보기</a>';
 }
 function render(){$('opPeriod').textContent=opLabel();layout();hero();steps();voteArea();stats()}
