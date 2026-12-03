@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생생활규정 개정 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 학교가 3주체에게 보내는 공식 안내 — 차분하고 분명하게
+   IDEA: 게시판에 붙은 공고문 + 투표 용지
+   PICTURE: 첫 화면의 큰 투표 안내 카드(투표함 그림, D-day)
+   COLOUR and TYPE: 흰 바탕, 코발트(주), 연한 하늘(보조), 산호(투표·D-day 강조) / Noto Sans KR
+   LAYOUT: 한 줄 메뉴, 단계별 섹션, 모바일에서는 한 줄로 쌓기 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#17202c,#e8ecf3);--mut:light-dark(#5b6676,#9aa6b8);
+--line:light-dark(#dfe4ec,#273042);--soft:light-dark(#eef3ff,#182238);--main:light-dark(#2346c8,#7f9cff);
+--acc:light-dark(#e2553d,#ff8a73);--accs:light-dark(#fff1ed,#3a1f1b);--card:light-dark(#fff,#151c2b);
+--s:light-dark(#2346c8,#7f9cff);--p:light-dark(#c2410c,#ff9c66);--t:light-dark(#6d3fb0,#b996ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:24px;word-break:keep-all}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:.2em 0 .4em;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.25;margin:0 0 .3em;font-weight:900}
+h3{font-size:18px;margin:0 0 .3em}
+p{margin:.4em 0}.mut{color:var(--mut)}.small{font-size:14px}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut);padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top b{color:var(--ink)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav a{flex:none;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+nav a.vote{background:var(--acc);color:#fff}
+.hero{background:var(--soft)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.now{display:inline-block;background:var(--main);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px}
+.lead{font-size:17px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--main);color:#fff}.btn.acc{background:var(--acc);color:#fff}.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ballot{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 14px 40px -18px rgba(20,30,60,.35);border:1px solid var(--line);position:relative;overflow:hidden}
+.ballot .k{color:var(--acc);font-weight:700;font-size:15px}
+.ballot .t{font-size:22px;font-weight:900;line-height:1.3;margin:4px 0}
+.ballot .d{font-size:clamp(56px,10vw,88px);font-weight:900;color:var(--acc);line-height:1;letter-spacing:-2px}
+.ballot .when{font-weight:700;font-size:18px}
+.ballot svg{position:absolute;right:-6px;bottom:-6px;width:46%;max-width:190px;opacity:.95}
+.ballot .note{font-size:14px;color:var(--mut);max-width:60%}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--main)}
+.tag.v{background:var(--accs);color:var(--acc)}
+.law{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px dashed var(--line);font-size:15px}
+ol.why{padding-left:1.2em;margin:.6em 0}ol.why li{margin:.3em 0}
+.tl{list-style:none;margin:12px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl time{font-weight:700;color:var(--main)}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.steps li.on{border:2px solid var(--main);background:var(--soft)}
+.steps li.v{border-color:var(--acc)}.steps li.v.on{background:var(--accs);border:2px solid var(--acc)}
+.steps time{font-weight:700}
+.steps .tag{margin-left:6px;vertical-align:2px}.steps .who{display:block;font-size:13px;color:var(--mut)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.cmp div{border-radius:12px;padding:12px 14px;background:var(--soft)}
+.cmp div:last-child{background:var(--accs)}
+.cmp b{display:block;font-size:13px;color:var(--mut)}
+.ph{color:var(--mut);font-style:italic}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+.vbox{max-width:560px;margin:16px auto 0;background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.vhead{padding:16px 20px;color:#fff;font-weight:900;font-size:20px}
+.vhead small{display:block;font-weight:500;font-size:14px;opacity:.92}
+.vbody{padding:18px 20px}
+.warn{color:var(--acc);font-weight:700;font-size:15px}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
+input,select{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.yn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.yn button{min-height:64px;font-size:20px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;cursor:pointer}
+.yn button[aria-pressed=true]{border-color:var(--main);background:var(--soft);color:var(--main)}
+.err{color:var(--acc);font-size:14px;min-height:1.4em;margin-top:8px}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bar .lab{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.bar .tr{height:14px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:4px}
+.bar .tr i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.yesno{display:flex;height:16px;border-radius:99px;overflow:hidden;margin-top:4px}
+.yesno i{display:block;height:100%}
+.big{font-size:clamp(40px,8vw,64px);font-weight:900;line-height:1}
+.modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.show{display:flex}
+.modal .in{background:var(--card);border-radius:18px;padding:22px;max-width:420px;width:100%}
+.done{text-align:center;padding:10px 0}
+.done .ok{font-size:48px}
+.preview{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#111827;color:#fff;padding:10px max(4vw,12px);display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.preview select{min-height:36px;width:auto;font-size:14px;background:#1f2937;color:#fff;border-color:#374151}
+.preview b{color:#fcd34d}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+ul.flat{margin:.5em 0 0;padding-left:1.1em}ul.flat li{margin:.35em 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.stats div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mut)}
+.stats b{display:block;font-size:30px;font-weight:900;color:var(--acc);line-height:1.1}.stats small{font-size:16px;margin-left:2px}
+.svy{display:grid;gap:8px;margin:10px 0}
+.svy .r{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.svy .st{display:flex;height:24px;border-radius:6px;overflow:hidden}
+.svy .st i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.svy h4{margin:8px 0 0;font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:middle}
+.chg{font-size:17px;margin:6px 0 0}
+.cmp div{font-size:15px}.cmp u{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+ins{color:var(--acc);text-decoration:none;font-weight:500}del{color:var(--mut);text-decoration:line-through}
+.legend{margin:6px 0 0}
+.intro{margin-top:12px;font-size:16.5px}.intro p{margin:.5em 0}
+.cmp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
+.cmp2>div{border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.65;overflow-x:auto}
+.cmp2 .cur{background:var(--soft)}.cmp2 .new{background:var(--accs)}
+.cmp2 .lab{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.cmp2 p{margin:.25em 0;white-space:pre-wrap}
+table.ct{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0;background:var(--card)}
+table.ct td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}table.ct td p{margin:0;white-space:normal}
+.art{padding:10px 14px}.art summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.art .at{font-weight:700}.art .as{font-weight:400;font-size:14px;color:var(--mut)}
+.lawbox>summary{font-size:17px}
+@media(max-width:760px){.cmp2{grid-template-columns:minmax(0,1fr)}}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--mut)}.tbl .n{text-align:right;white-space:nowrap;width:3.5em}
+@media(max-width:760px){.hero .wrap,.grid2,.grid3,.cmp{grid-template-columns:minmax(0,1fr)}.tl li,.steps li{grid-template-columns:minmax(0,1fr);gap:2px}.ballot svg{width:38%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar .tr i{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><span><b>언남고등학교</b> 생활인권부</span><span>2027학년도 학생생활규정 개정 안내</span></div>
+<nav class="scroll" aria-label="섹션 이동">
+  <a href="#why">취지</a><a href="#history">경과</a><a href="#schedule">일정</a><a href="#draft">개정안</a><a href="#opinion">의견 제출</a><a href="#vote" class="vote">찬반투표</a>
+</nav>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="now" id="nowChip">지금은 의견 수렴 기간입니다</span>
+      <h1>학생생활규정 개정(안)을 안내합니다</h1>
+      <p class="lead">'안전한 학교, 배움에 집중하는 학교, 기본이 바로 선 학교'를 위해 2027학년도 시행을 목표로 <b>스마트폰 수거</b>, <b>학교지정복 선택 착용제</b>, <b>상·벌점표 정비</b> 등 학생생활관련 규정 개정을 추진합니다. 학교의 규정은 교육공동체가 함께 만들고 지켜 나가는 공동의 약속입니다.</p>
+      <div class="btns"><a class="btn pri" href="#draft">개정안 보기</a><a class="btn ghost" href="#opinion">의견 제출하기</a></div>
+    </div>
+    <div class="ballot" aria-live="polite">
+      <div class="k" id="bK">스마트폰 수거 찬반투표</div>
+      <div class="d" id="bD">D-14</div>
+      <div class="t" id="bT">투표까지 14일 남았습니다</div>
+      <div class="when">12. 16.(수) ~ 12. 18.(금)</div>
+      <p class="note" id="bN">받으신 링크로 3일 동안 언제든 투표할 수 있습니다.</p>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <rect x="70" y="18" width="70" height="78" rx="6" fill="#fff" stroke="#c9d2e3" stroke-width="3" transform="rotate(-8 105 57)"/>
+        <path d="M88 52l12 12 22-24" fill="none" stroke="#e2553d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 105 57)"/>
+        <rect x="28" y="88" width="150" height="100" rx="14" fill="#2346c8"/>
+        <rect x="28" y="88" width="150" height="26" rx="10" fill="#4b6ae0"/>
+        <rect x="68" y="96" width="70" height="9" rx="4.5" fill="#132a86"/>
+        <rect x="40" y="128" width="126" height="6" rx="3" fill="#fff" opacity=".25"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>이번 개정, 무엇이 바뀌나요?</h2>
+    <p class="mut">핵심 3가지는 보완 의견을 받고, 이 가운데 스마트폰 수거는 따로 찬반투표를 합니다.</p>
+    <div class="grid3">
+      <div class="card"><span class="tag v">찬반투표</span><h3 style="margin-top:8px">📵 스마트폰 수거</h3><p>등교 후 담임교사에게 제출하고 종례 때 돌려받는 방안입니다.</p></div>
+      <div class="card"><span class="tag">의견 수렴</span><h3 style="margin-top:8px">👕 학교지정복 선택 착용제</h3><p>교복·생활복·체육복 등 학교지정복 가운데 상·하의를 골라 입는 방안입니다.</p></div>
+      <div class="card"><span class="tag">의견 수렴</span><h3 style="margin-top:8px">📋 상·벌점표 정비</h3><p>상점 18개·벌점 35개 항목으로 행동 단위까지 구체화합니다.</p></div>
+    </div>
+    <div class="law">⚖️ <b>법령 개정에 따른 정비 사항</b>은 법에 맞춰 반드시 고쳐야 하는 내용(생활교육위원회·개별학생교육지원·징계 관련 조항 등)이라 찬반을 묻지 않고 <b>안내</b>합니다. <a href="#lawlist">목록 보기</a></div>
+  </div>
+</section>
+
+<section class="band" id="why" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>① 개정 취지</h2>
+    <div class="card intro">
+      <p>인공지능(AI)과 디지털 기술의 급속한 발전으로 교육환경이 변화하고 있으며, 최근 학교 내 외부인 무단침입과 흉기 피습 사건 등으로 학교 안전에 대한 사회적 우려 또한 커지고 있습니다. 이러한 변화 속에서도 학교가 지켜야 할 본질적 가치는 분명합니다. 학생이 안전하게 생활하고, 배움에 집중하며, 공동체의 구성원으로서 자율과 책임을 배워나가는 것입니다.</p>
+      <p>이에 본교는 <b>'안전한 학교, 배움에 집중하는 학교, 기본이 바로 선 학교'</b>를 조성하고자 학생생활관련 규정 개정을 추진하고 있습니다. 이번 개정은 학생의 자유를 일률적으로 제한하기 위한 것이 아니라, <b>학생의 권리와 책임이 조화를 이루고 모든 학생의 안전과 학습권이 존중받는 학교문화</b>를 조성하는 데 그 목적이 있습니다.</p>
+    </div>
+    <h3 style="margin-top:18px">추진 목적</h3>
+    <ol class="why">
+      <li>「초·중등교육법」 제20조의5 신설에 따른 <b>교내 스마트기기 사용·소지 제한 기준</b>을 학칙에 반영합니다.</li>
+      <li>학교구성원의 <b>민주적 합의</b>를 바탕으로 규정을 제·개정하고 안전한 교육환경을 만듭니다.</li>
+      <li>제·개정 과정에 함께 참여하며 <b>민주시민 의식</b>을 기르고 평화롭고 안전한 학교문화를 정착시킵니다.</li>
+    </ol>
+    <div class="grid2">
+      <div class="card"><span class="tag">외적 이유</span><h3 style="margin-top:8px">법령·고시의 변화</h3>
+        <ul class="flat">
+          <li><b>「초·중등교육법」 제20조의5</b> <span class="mut small">(2026. 3. 1. 시행)</span><br>① 학생은 수업 중 스마트기기를 사용해서는 안 됩니다 <span class="mut small">(보조기기·교육 목적·긴급 상황은 예외)</span><br>② 학교의 장과 교원은 필요하면 교내 사용·소지를 제한할 수 있습니다<br>③ 제한 기준·방법·기기 유형은 <b>학칙으로</b> 정합니다</li>
+          <li><b>교원의 학생생활지도에 관한 고시</b> <span class="mut small">(2023. 9. 1.)</span> — 수업 중 휴대전화 분리 보관 가능</li>
+          <li><b>국가인권위원회</b> <span class="mut small">(2024. 10. 7.)</span> — 학칙에 근거한 일과 중 휴대전화 수거는 인권침해가 아니라고 판단</li>
+          <li>교육지원청 생활규정 점검(2026. 10. 13.) — 바뀐 법령을 규정에 반영하도록 권고</li>
+          <li>인근 학교는 이미 스마트기기 일괄 수거를 시행 중</li>
+        </ul>
+      </div>
+      <div class="card"><span class="tag v">내적 이유</span><h3 style="margin-top:8px">현장의 고민</h3>
+        <p class="small mut" style="margin:0">수업 중 스마트기기 적발 (2026. 3. 3.~10. 19.)</p>
+        <div class="stats"><div><b>76<small>건</small></b>총 적발</div><div><b>47<small>명</small></b>적발 학생</div><div><b>18<small>명</small></b>2회 이상 재적발</div><div><b>약 3<small>배</small></b>2학기 월평균 증가</div></div>
+        <ul class="flat small"><li>같은 학생의 재적발이 늘고 있습니다 (최다 6회 적발 2명)</li><li>19개 학급 중 3개 학급에서 33건, 같은 날 한 학급에서 2명 이상 동시 적발 10회</li><li>교사가 기록한 건만 집계한 것으로, 실제 사용은 더 많을 것으로 봅니다</li></ul>
+        <p class="small" style="margin-top:10px"><b>벌점 기준</b>은 항목 이름만 있어 "이것도 벌점이에요?"라는 질문이 많고, <b>교복 규정</b>은 제1조(착용 방식)와 제2조(자율 결정)가 서로 맞지 않습니다.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>1차 의견 수렴 결과 <span class="mut small" style="font-weight:400">(2026. 8. 31.~9. 23., 256명: 학생 202 · 학부모 34 · 교직원 20)</span></h3>
+      <div class="svy" id="svy"></div>
+      <p class="small mut"><i class="dot" style="background:var(--acc)"></i>불필요(1~2점) <i class="dot" style="background:#b8c2d4"></i>보통(3점) <i class="dot" style="background:var(--main)"></i>필요(4~5점) · 학생은 '불필요', 학부모·교직원은 '필요'가 다수였습니다.</p>
+      <table class="tbl"><thead><tr><th>구분</th><th>조사 결과</th></tr></thead><tbody>
+      <tr><td>교복 착용</td><td>학부모·교직원은 상시 착용 선호, 학생은 자율성 중시</td></tr>
+      <tr><td>착용 방식</td><td>교복·생활복·체육복 상·하의 <b>조합 착용</b> 선호 (학생 52%, 학부모 59%, 교직원 70%)</td></tr>
+      <tr><td>스마트폰 관리</td><td>학부모·교직원은 등교 시 일괄 수거, 학생은 수업 중 보관·위반자 개별 제재 선호</td></tr>
+      <tr><td>공통 의견</td><td>수업 중 스마트폰 사용 제한에 공감, 재학생 식별과 일관된 생활지도 필요</td></tr>
+      <tr><td>개정 방향</td><td>구성원 의견 수렴, 학생 안전 확보, 실효성 있는 관리 기준 마련</td></tr></tbody></table>
+    </div>
+    <p class="small mut" style="margin-top:12px">관련 근거: 「초·중등교육법」 제8조(학교규칙)·제20조의2(학교의 장 및 교원의 학생생활지도)·제20조의5(교내 스마트기기의 사용 제한 등), 같은 법 시행령 제9조(학교규칙의 기재사항 등)·제40조의3(학생생활지도), 2026학년도 학생생활규정 제·개정 지원계획(민주시민교육과-2892), 언남고등학교 학교규칙 제40조·제41조(학칙·학교규정 개정 절차)</p>
+  </div>
+</section>
+
+<section class="band" id="history">
+  <div class="wrap">
+    <h2>② 지금까지의 경과</h2>
+    <ul class="tl">
+      <li><time>2025. 11. 24.</time><span>스마트폰 소지 제한 회의</span></li>
+      <li><time>2026. 4.~10.</time><span>학생생활규정 자체 점검 (서울시교육청 점검표 활용)</span></li>
+      <li><time>2026. 8. 31.~9. 23.</time><span>1차 의견 수렴 (학생·학부모·교직원)</span></li>
+      <li><time>2026. 9. 18.</time><span>교복 착용을 주제로 한 학급회의</span></li>
+      <li><time>2026. 9. 29.</time><span>학생생활규정 제·개정 위원회 구성 <span class="mut small">(교원 3 · 학부모 1 · 학생 2)</span></span></li>
+      <li><time>2026. 10. 12.</time><span>지원장학 — 개정 쟁점과 지원 방향 논의</span></li>
+      <li><time>2026. 10. 13.</time><span>교육지원청 생활규정 점검</span></li>
+      <li><time>2026. 10. 14.</time><span>대의원회의 — 학급회의·의견 수렴 결과 공유, 개정 절차·방향 안내</span></li>
+      <li><time>2026. 10. 26.</time><span>교직원 연수 — 개정 배경과 방향 안내</span></li>
+      <li><time>2026. 10. 27.</time><span>학생생활규정 개정 컨설팅</span></li>
+      <li><time>2026. 10.~11.</time><span>공유 캠퍼스 4개교(언남고·양재고·서초고·경기여고) 학생생활규정 비교 분석</span></li>
+      <li><time>2026. 11. 16.</time><span>학생생활규정 제·개정 위원회 개최 — 규정 검토 및 제·개정(안) 마련, 스마트폰 수거 논의 <span class="mut small">(위원 6명: 교감, 생활인권부장, 1학년부장, 학부모회장, 학생회장, 학생부회장 · 간사 1명)</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="schedule" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>③ 앞으로의 일정</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="draft">
+  <div class="wrap">
+    <h2>④ 개정(안) 살펴보기</h2>
+    <p class="mut small">학생생활규정 제·개정 위원회에서 마련한 신·구조문대비표(2026. 12. 3.)입니다.</p>
+    <p class="legend small"><ins>빨간 글씨</ins> 새로 생기거나 바뀌는 부분 · <del>취소선</del> 삭제되는 부분</p>
+    <div class="grid3" style="grid-template-columns:minmax(0,1fr)">
+      <article class="card">
+        <span class="tag v">찬반투표 12. 16.~18.</span><h3 style="margin-top:8px">📵 스마트폰 수거 (제17조)</h3>
+        <p class="chg">수업 중 사용 제한·고사 중 소지 제한 → <b>수업 중 소지 제한, 스마트폰 일괄 수거</b></p>
+        <ul class="flat">
+          <li><b>등교 후 담임교사에게 제출</b>하고 종례 때 돌려받습니다. 2대 이상이면 모두 제출, 조퇴·외출 시에는 하교할 때 반환, 건강상 사유 등 학교장이 미리 인정하면 예외입니다.</li>
+          <li>학급별 휴대전화 보관함에 <b>잠금 보관</b>합니다. 수거 시간 중 보호자의 긴급 연락은 담임교사 또는 교무실로 합니다.</li>
+          <li>스마트기기: 휴대전화, 스마트워치, 태블릿PC, 노트북, 무선 이어폰, 스마트 안경 등 정보통신 기능을 가진 휴대용 전자기기</li>
+          <li>제출하지 않고 소지하다 적발되면 입력 후 종례까지 보관하고 보호자에게 알립니다. 미제출 <b>3회 이상 학교 내 봉사, 6회 이상 사회봉사, 9회 이상 특별교육이수, 12회 이상 특별교육이수~출석정지</b> (제29조)</li>
+          <li>수거·보관·반환 중 파손·분실은 학교배상책임공제 약관에 따라 처리합니다.</li>
+        </ul>
+        <details open><summary>제17조 신·구조문 보기</summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제17조(휴대전화 등 전자기기 소지 및 사용) ① 학교의 장과 교원은 다음 각 호의 경우를 제외하고는 학생의 휴대전화(“정보통신 기능을 가진 휴대용 전자기기”를 포함) 등 전자기기 소지‧사용을 제한하여서는 안 된다.</p><p>1. 고사 기간 동안 소지 제한</p><p>2. 수업 시간 중 사용 제한</p><p>② 제1항 제2호에도 불구하고 교육 목적의 사용, 긴급한 상황 대응 등을 위하여 사전에 학교의 장과 교원이 허용하는 경우에는 휴대전화를 사용할 수 있다.</p></div><div class="new"><b class="lab">개정안</b><p><ins>제17조(교내 스마트기기의 사용 제한 등)</ins></p><p><ins>① 학생은 「초·중등교육법」 제20조의5에 따라 수업 중 스마트기기를 사용하여서는 안 되며, 학생의 학습권 보호와 교원의 원활한 교육활동을 위하여 조회·종례, 자율학습, 학교행사, 체험활동 등 학교에서 이루어지는 교육활동 중에도 스마트기기의 사용을 제한한다. 다만, 다음 각 호의 어느 하나에 해당하는 경우로서 학교의 장과 교원이 허용하는 경우에는 스마트기기를 사용할 수 있다.</ins></p><p><ins>1. 장애가 있거나 특수교육이 필요한 학생 등이 보조기기로 사용하는 경우</ins></p><p><ins>2. 디벗 활용 수업 등 교육의 목적으로 사용하는 경우</ins></p><p><ins>3. 긴급한 상황 대응 등을 위하여 사용하는 경우</ins></p><p><ins>② 이 조에서 &quot;스마트기기&quot;란 휴대전화, 스마트워치, 태블릿PC, 노트북, 무선(블루투스) 이어폰, 스마트 안경, 그 밖에 정보통신 기능을 가진 휴대용 전자기기를 말한다.</ins></p><p><ins>③ 학생은 등교 후 휴대전화를 담임교사에게 제출하고, 종례 시 돌려받는다. 다만, 다음 각 호의 경우에는 그에 따른다.</ins></p><p><ins>1. 휴대전화를 2대 이상 소지한 경우, 모두 제출한다.</ins></p><p><ins>2. 조퇴·외출 등으로 종례 전에 하교하는 경우, 하교할 때 돌려받는다.</ins></p><p><ins>3. 건강상의 사유 등으로 학교의 장이 미리 인정한 경우, 제출하지 않을 수 있다.</ins></p><p><ins>④ 제출된 휴대전화는 학급별 휴대전화 보관함에 넣어 잠금 보관한다. 수거 시간 중 보호자의 긴급한 연락은 담임교사 또는 교무실을 통하여 한다.</ins></p><p><ins>⑤ 제3항에 따라 휴대전화를 제출하지 않고 소지하다 적발된 경우, 적발한 교원은 다음 각 호의 조치를 한다.</ins></p><p><ins>1. 적발 사실을 입력한다.</ins></p><p><ins>2. 제16조제3항에도 불구하고 해당 휴대전화를 보관하였다가 종례 후 돌려준다.</ins></p><p><ins>3. 지도의 일시와 경위를 학교의 장에게 보고한다.</ins></p><p><ins>⑥ 학교의 장은 그 사실을 보호자에게 알리며, 적발 횟수는 제5항1호에 따라 입력된 내용을 기준으로 산정하여 제29조제1항에 따라 조치한다.</ins></p><p><ins>⑦ 고사 중 휴대전화 등 전자기기를 소지한 경우에는 「학업성적관리규정」에 따라 부정행위로 처리한다.</ins></p><p><ins>⑧ 디벗의 소지·보관·사용은 「학생용 스마트기기(디벗) 관리 지침」에 따른다. 이를 위반하거나 디벗을 이용하여 교육활동을 저해한 경우에는 이 규정에 따라 지도하며, 필요한 경우 관련 부서의 협조를 받아 정보통신 윤리 교육을 받게 한다.</ins></p><p><ins>⑨ 휴대전화의 수거·보관·반환 과정에서 발생한 파손 및 분실은 학교안전공제중앙회의 학교배상책임공제 관련 약관 및 관계 법령에 따라 처리한다.</ins></p></div></div></details>
+        <details><summary>제29조(징계기준) 신·구조문 보기 <span class="mut small">— 스마트기기 미제출·디벗·누적벌점 기준</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제29조(징계기준) ① 사안별 징계 기준을 다음 각 호와 같이 적용한다.</p><table class="ct"><tr><td rowspan="4"><p>5</p></td><td rowspan="4"><p>수업 중 휴대폰 등 전자기기 사용(1년 기준)</p></td><td><p>3회 이상</p></td><td><p>학교 내 봉사</p></td><td rowspan="4"><p>수업 중 휴대폰 등 전자기기를 사용한 경우 수업시간 동안 교과 담당교사가 보관한다.</p></td></tr><tr><td><p>6회 이상</p></td><td><p>사회봉사</p></td></tr><tr><td><p>9회 이상</p></td><td><p>특별교육이수</p></td></tr><tr><td><p>12회 이상</p></td><td><p>특별교육이수~츌석정지</p></td></tr><tr><td><p>9</p></td><td><p>고의적인 기물파손</p></td><td colspan="2"><p>비위의 정도와 고의성에 따라 학교 내 봉사에서 퇴학처분까지 할 수 있다.</p></td><td><p>고의적으로 학교기물(스마트기기 보안프로그램 포함)을 파손한 경우에는 해당 기물을 배상한다.</p></td></tr><tr><td><p>10</p></td><td><p>위조</p></td><td colspan="2"><p>사안의 경중에 따라 학교 내 봉사에서 퇴학처분까지 할 수 있다.</p></td><td><p>공공문서, 인장 등을 위변조 및 나쁜 목적으로 사용, 대여하는 경우에 해당한다.</p></td></tr><tr><td><p>11</p></td><td><p>형법상 유죄(1심)로 판결된 학생</p></td><td colspan="2"><p>사안의 경중에 따라 학교 내 봉사에서 퇴학처분까지 할 수 있다.</p></td><td></td></tr></table><p>② 학생 생활 평점제에 의한 누적벌점에 대하여는 다음 각 호에 따라 징계조치한다.</p><p>1. 누적벌점이 15점 이상인 학생은 학교 내 봉사의 징계를 받는다.</p><p>2. 누적벌점이 25점 이상인 학생은 사회봉사의 징계를 받는다.</p><p>3. 누적벌점이 35점 이상인 학생은 특별교육이수의 징계를 받는다.</p><p>4. 누적벌점이 45점 이상인 학생은 특별교육이수 ~ 출석정지의 징계를 받는다.</p><p>5. 누적벌점이 60점 이상인 학생은 특별교육이수 ~ 퇴학처분의 징계를 받는다.</p></div><div class="new"><b class="lab">개정안</b><p>제29조(징계기준) ① 사안별 징계 기준을 다음 각 호와 같이 적용한다.</p><table class="ct"><tr><td rowspan="4"><p>5</p></td><td rowspan="4"><p>스마트기기 등 전자기기</p><p>미제출</p></td><td><p>3회 이상</p></td><td><p>학교 내 봉사</p></td><td rowspan="4"><p>지각한 학생의 경우 등교 즉시 담임교사에게 제출한다. 담임 교사 부재 시 지정된 교원에게 제출한다.</p></td></tr><tr><td><p>6회 이상</p></td><td><p>사회봉사</p></td></tr><tr><td><p>9회 이상</p></td><td><p>특별교육이수</p></td></tr><tr><td><p>12회 이상</p></td><td><p>특별교육이수~츌석정지</p></td></tr><tr><td><p><del>10</del></p></td><td><p><del>위조</del></p></td><td colspan="2"><p><del>사안의 경중에 따라 학교 내 봉사에서 퇴학처분까지 할 수 있다.</del></p></td><td><p><del>공공문서, 인장 등을 위변조 및 나쁜 목적으로 사용, 대여하는 경우에 해당한다.</del></p></td></tr><tr><td><p><del>11</del></p></td><td><p><del>형법상 유죄(1심)로 판결된 학생</del></p></td><td colspan="2"><p><del>사안의 경중에 따라 학교 내 봉사에서 퇴학처분까지 할 수 있다.</del></p></td><td></td></tr><tr><td><p><ins>10</ins></p></td><td><p><ins>디벗사용</ins></p></td><td colspan="2"><p><ins>사안의 경중에 따라 학교 내 봉사에서 퇴학처분까지 할 수 있다.</ins></p></td><td><p><ins>다른 학생의 계정을 무단 도용해 사용한 경우</ins></p><p><ins>디벗을 고의로 훼손하거나 숨긴 경우</ins></p><p><ins>디벗을 판매 또는 대여하거나 금전적 이익을 얻은 경우</ins></p><p><ins>학교의 보안 설정이나 관리 프로그램을 고의로 우회 삭제한 경우</ins></p></td></tr></table><p><ins>② 학생생활평점제에 따른 누적벌점에 대하여는 다음 각 호의 기준에 따라 생활교육위원회의 심의를 거쳐 징계할 수 있다.</ins></p><p><ins>1. 15점 이상 25점 미만: 학교 내 봉사</ins></p><p><ins>2. 25점 이상 35점 미만: 사회봉사 이하</ins></p><p><ins>3. 35점 이상 45점 미만: 특별교육 이수 이하</ins></p><p><ins>4. 45점 이상 55점 미만: 출석정지 이하</ins></p><p><ins>5. 55점 이상: 퇴학처분 이하</ins></p></div></div></details>
+      </article>
+      <article class="card">
+        <span class="tag">의견 수렴</span><h3 style="margin-top:8px">👕 학교지정복 선택 착용제 (교복 규정 제2조)</h3>
+        <p class="chg">교복 활용 방식 자율 결정 → <b>학교지정복 중 골라 입기</b></p>
+        <ul class="flat">
+          <li>교복·생활복·체육복 등 <b>학교지정복 가운데 상의와 하의를 각각 한 가지 이상</b> 착용합니다. 조합과 추가 의류 착용은 자유입니다.</li>
+          <li>입학식·졸업식 등 공식 행사와 학교장이 지정한 기간·행사에는 지정 교복을 입습니다.</li>
+          <li>건강상의 사유 등으로 착용이 어려우면 학교장이 예외를 인정할 수 있습니다.</li>
+          <li class="mut small">1차 설문에서 조합 착용 선호: 학생 52%, 학부모 59%, 교직원 70%</li>
+        </ul>
+        <details open><summary>제2조 신·구조문 보기</summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제2조(기본 원칙) ① <ins>학생은 교복 활용 방식을 자율적으로 결정할 수 있다.</ins></p><p>② 다음 각 호의 경우에는 반드시 지정한 형태의 교복을 착용한다.</p><p>1. 입학식, 졸업식 등 학교 공식 행사</p><p>2. 학교장이 지정한 기간의 경우</p></div><div class="new"><b class="lab">개정안</b><p>제2조(기본 원칙) <ins>① 본교는 학교지정복 선택 착용제를 운영한다.</ins></p><p><ins>② 학생은 등교 및 학교생활 중 학교에서 지정한 상의와 하의를 각각 한 가지 이상 착용하여야 한다. 학교지정복의 조합과 추가 의류의 착용은 자유롭게 한다.</ins></p><p><ins>③ 학교지정복은 교복, 생활복, 체육복 및 학교에서 별도로 지정한 의류로 한다.</ins></p><p><ins>④ 다음 각 호의 경우에는 학교에서 지정한 형태의 교복을 착용하여야 한다.</ins></p><p><ins>    1. 입학식, 졸업식 등 학교 공식 행사</ins></p><p><ins>    2. 학교의 장이 별도로 지정한 기간 또는 행사</ins></p><p><ins>⑤ 건강상의 사유 등으로 학교지정복 착용이 어려운 경우에는 학교의 장이 예외를 인정할 수 있다.</ins></p></div></div></details>
+      </article>
+      <article class="card">
+        <span class="tag">의견 수렴</span><h3 style="margin-top:8px">📋 상·벌점표 정비 (제36조)</h3>
+        <p class="chg">상점 3개·벌점 7개 → <b>상점 18개·벌점 35개 항목으로 구체화</b></p>
+        <ul class="flat">
+          <li><b>상점</b>: 협동성, 자기주도성, 책임성, 안전, 학교명예, 기타의 18개 항목 (1~3점)</li>
+          <li><b>벌점</b>: 수업·학습, 생활·질서, 안전, 용의·복장, 관계·언행, 디벗 사용규칙 위반의 35개 항목 (1~3점)</li>
+          <li>영역마다 "그 밖에 교사가 판단한 행위"는 <b>사유를 구체적으로 입력</b>합니다.</li>
+        </ul>
+        <details><summary>상점 기준표(개정안) 보기</summary><div class="scroll"><table class="ct"><tr><td colspan="4"><p><ins>상점 기준표(개정안)</ins></p></td></tr><tr><td><p><ins>대분류</ins></p></td><td><p><ins>번호</ins></p></td><td><p><ins>사유</ins></p></td><td><p><ins>상점</ins></p></td></tr><tr><td rowspan="6"><p><ins>협동성</ins></p></td><td><p><ins>1</ins></p></td><td><p><ins>어려운 친구나 이웃을 도와준 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>2</ins></p></td><td><p><ins>학급·학교 공동체 일에 적극 협조한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>3</ins></p></td><td><p><ins>친구 간 갈등을 중재하거나 학교 적응이 어려운 친구를 지속적으로 도운 경우</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>4</ins></p></td><td><p><ins>학교 행사 도우미로 헌신적으로 활동한 경우</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>5</ins></p></td><td><p><ins>학교 행사 진행을 자발적·적극적으로 돕는 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>6</ins></p></td><td><p><ins>전학생이나 신입생의 학교 적응을 돕는 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="3"><p><ins>자기주도성</ins></p></td><td><p><ins>7</ins></p></td><td><p><ins>학급 학습 분위기 조성에 기여한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>8</ins></p></td><td><p><ins>생활이나 학업에서 자기관리를 꾸준히 잘한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>9</ins></p></td><td><p><ins>수업에 적극 참여하거나 급우의 학습을 도운 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="4"><p><ins>책임성</ins></p></td><td><p><ins>10</ins></p></td><td><p><ins>맡은 역할(주번, 청소, 학급 부서 등)을 모범적으로 수행한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>11</ins></p></td><td><p><ins>학급·학생회 대표로서 공동체에 기여한 경우</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>12</ins></p></td><td><p><ins>교내 환경 정화 등 자발적 봉사</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>13</ins></p></td><td><p><ins>공익 사항 신고 (담배, 전동 킥보드 등)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="2"><p><ins>안전</ins></p></td><td><p><ins>14</ins></p></td><td><p><ins>위험하거나 훼손된 시설물을 신고한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>15</ins></p></td><td><p><ins>분실물을 습득하여 신고한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="2"><p><ins>학교명예</ins></p></td><td><p><ins>16</ins></p></td><td><p><ins>교내 시설물 파손 및 위험 요소 발견하여 신고한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>17</ins></p></td><td><p><ins>교외 선행이나 수상으로 학교의 명예를 높인 경우</ins></p></td><td><p><ins>3</ins></p></td></tr><tr><td><p><ins>기타</ins></p></td><td><p><ins>18</ins></p></td><td><p><ins>위 항목에 준하는 모범 행위</ins></p></td><td><p><ins>1~2</ins></p></td></tr></table></div></details>
+        <details><summary>벌점 기준표(개정안) 보기</summary><div class="scroll"><table class="ct"><tr><td colspan="4"><p><ins>벌점 기준표(개정안)</ins></p></td></tr><tr><td><p><ins>대분류</ins></p></td><td><p><ins>번호</ins></p></td><td><p><ins>사유</ins></p></td><td><p><ins>벌점</ins></p></td></tr><tr><td rowspan="6"><p><ins>수업·학습</ins></p></td><td><p><ins>1</ins></p></td><td><p><ins>수업 중 잡담·소란·무단 자리 이동 등 원활한 수업 진행을 방해</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>2</ins></p></td><td><p><ins>수업 시작 후 정당한 사유 없는 늦은 입실(10분 미만) ※10분 이상 결과 처리</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>3</ins></p></td><td><p><ins>정당한 사유 없는 수업 준비물 반복 미지참(2회 이상 주의 후)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>4</ins></p></td><td><p><ins>조회 시간 미준수 10회마다 부여</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>5</ins></p></td><td><p><ins>학급에서 정한 규칙을 지키지 않는 경우(예 청소 미실시 등)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>6</ins></p></td><td><p><ins>그 밖에 교사가 판단한 수업·학습 방해 행위(사유 구체적 입력)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="7"><p><ins>생활·질서</ins></p></td><td><p><ins>7</ins></p></td><td><p><ins>실내·복도 소란, 위험한 장난</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>8</ins></p></td><td><p><ins>쓰레기 무단 투기, 침·껌 뱉기, 낙서</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>9</ins></p></td><td><p><ins>교육활동 중 맡은 역할 불이행</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>10</ins></p></td><td><p><ins>급식 질서 위반(새치기 등)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>11</ins></p></td><td><p><ins>통제구역 및 타 교실 무단 출입</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>12</ins></p></td><td><p><ins>장기 도서 연체(45일 이상)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>13</ins></p></td><td><p><ins>그 밖에 교사가 판단한 생활·질서 위반 행위(사유 구체적 입력)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="6"><p><ins>안전</ins></p></td><td><p><ins>14</ins></p></td><td><p><ins>등·하교 시 슬리퍼 착용</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>15</ins></p></td><td><p><ins>교내 전열기구(고데기, 드라이기 등) 사용</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>16</ins></p></td><td><p><ins>개인형 이동장치(PM)·오토바이 운행(등·하교 중 교외 적발 포함)</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>17</ins></p></td><td><p><ins>급식 줄 끼어들기 (새치기)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>18</ins></p></td><td><p><ins>등교 시 실물 학생증을 목걸이 형태로 패용하지 않은 경우</ins></p><p><ins>(모바일 학생증 미인정)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>19</ins></p></td><td><p><ins>그 밖에 교사가 판단한 안전사고 우려 행위 (사유 구체적 입력)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="5"><p><ins>용의·복장</ins></p></td><td><p><ins>20</ins></p></td><td><p><ins>수업 중 모자 착용(건강상 사유 제외)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>21</ins></p></td><td><p><ins>학교지정복 착용 규정 위반</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>22</ins></p></td><td><p><ins>체육 수업 시 지정 체육복 미착용</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>23</ins></p></td><td><p><ins>체육관 실내화 미착용</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>24</ins></p></td><td><p><ins>그 밖에 교사가 판단한 용의·복장 위반 행위 (사유 구체적 입력)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="6"><p><ins>관계·언행</ins></p></td><td><p><ins>25</ins></p></td><td><p><ins>욕설 등 부적절한 언어 사용</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>26</ins></p></td><td><p><ins>과도한 신체 접촉</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>27</ins></p></td><td><p><ins>타인의 사적인 이야기나 비밀을 동의 없이 전달하거나 유포</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>28</ins></p></td><td><p><ins>타인에 대한 부정적인 말이나 소문을 전달하여 교우관계의 갈등을 유발</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>29</ins></p></td><td><p><ins>벌점 지도 불응 또는 교원에 대한 불손한 언행</ins></p></td><td><p><ins>3</ins></p></td></tr><tr><td><p><ins>30</ins></p></td><td><p><ins>그 밖에 교사가 판단한 부적절한 언행 (사유 구체적 입력)</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td rowspan="5"><p><ins>디벗 사용규칙</ins></p><p><ins>위반</ins></p></td><td><p><ins>31</ins></p></td><td><p><ins>종례 후 디벗을 지정된 장소(보관함)에 보관하지 않고 다른 장소에 방치한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr><tr><td><p><ins>32</ins></p></td><td><p><ins>다른 학생의 디벗을 무단 사용한 경우</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>33</ins></p></td><td><p><ins>교사의 허가 없이 앱이나 프로그램을 설치한 경우</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>34</ins></p></td><td><p><ins>디벗을 무단으로 학교 밖에 반출한 경우</ins></p></td><td><p><ins>2</ins></p></td></tr><tr><td><p><ins>35</ins></p></td><td><p><ins>그 밖에 디벗 사용규칙 위반한 경우</ins></p></td><td><p><ins>1</ins></p></td></tr></table></div><p class="small"><b>상·벌점 부여 공통 기준</b></p><ol class="why small"><li>용의·복장에 한하여 벌점을 중복하여 부여하지 않는다.</li><li>벌점은 학생생활규정 및 벌점 기준표에 근거하여 공정하고 일관성 있게 부여한다.</li><li>기타 항목을 적용하는 경우에는 구체적인 사유를 기록한다.</li><li>학생의 건강, 장애, 교육적 필요 등 정당한 사유가 인정되는 경우에는 벌점을 부여하지 않을 수 있다.</li></ol></details>
+        <details><summary>현행 상·벌점 기준표 보기</summary><div class="scroll"><table class="ct"><tr><td colspan="4"><p>상점 기준표(현행)</p></td></tr><tr><td><p>번호</p></td><td><p>항목</p></td><td><p>사유</p></td><td><p>상점</p></td></tr><tr><td><p>1</p></td><td><p>협동성</p></td><td><p>어려운 친구나 이웃을 잘 도와준 경우나 공동체 일에 적극 협조한 경우</p></td><td rowspan="3"><p>각 1점</p></td></tr><tr><td><p>2</p></td><td><p>자기주도성</p></td><td><p>생활이나 학업 면에서 자기관리를 잘 하고 있는 경우</p></td></tr><tr><td><p>3</p></td><td><p>책임성</p></td><td><p>자신의 역할 수행에 있어 타의 모범이 된 경우</p></td></tr></table></div><div class="scroll"><table class="ct"><tr><td colspan="3"><p>벌점 기준표(현행)</p></td></tr><tr><td><p>번호</p></td><td><p>사유</p></td><td><p>벌점</p></td></tr><tr><td><p>1</p></td><td><p>조회 시간을 지키지 않는 행위</p></td><td rowspan="5"><p>각 1점</p></td></tr><tr><td><p>2</p></td><td><p>수업 중 면학 분위기 저해</p></td></tr><tr><td><p>3</p></td><td><p>안전 사고 우려 및 질서 위반</p></td></tr><tr><td><p>4</p></td><td><p>과도한 스킨십</p></td></tr><tr><td><p>5</p></td><td><p>장기 도서 연체 (45일 이상)</p></td></tr><tr><td><p>6</p></td><td><p>동일 벌점 3회 이상(1회로 제한하며 이후는 1점씩 부과)</p></td><td rowspan="2"><p>각 3점</p></td></tr><tr><td><p>7</p></td><td><p>각 벌점 항목에 대한 지도 불응 또는 교원에 대한 불손한 언행</p></td></tr><tr><td colspan="3"><p>※ 1항의 경우 학급별로 규칙을 정해 조회 시간을 지키되, 그럼에도 불구하고 학급 규칙을 따르지 않는 경우에 한해 1항의 벌점을 부여하도록 한다.</p><p>※ 동일한 사안에 대해서는 1개 항의 벌점만 부여하도록 한다.</p></td></tr></table></div></details>
+      </article>
+    </div>
+    <details id="lawlist" class="lawbox"><summary>⚖️ 법령·고시 반영 및 문구 정비 사항 (안내 사항 21건)</summary>
+      <p class="small mut">교육청 컨설팅(10. 27.) 의견에 따라, 상위법 개정에 따른 내용·문구 수정은 찬반을 묻지 않고 안내합니다. 의견이 있으시면 의견 제출 때 '기타 의견'에 적어 주세요. 항목을 누르면 신·구조문을 볼 수 있습니다.</p>
+      <details class="art"><summary><span class="at">제6조(학교 구성원의 책무)</span><span class="as">② &quot;자퇴 권고, 전학, 퇴학 등&quot; 문구 삭제</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제6조(학교 구성원의 책무)</p><p>① 학생 및 학교의 장과 교원, 학부모 등 보호자(이하 “보호자”)는 상호 간에 권리를 존중하고 타인의 권리를 부정하거나 침해하지 않도록 노력해야 한다.</p><p>② 장애학생 및 다문화 학생들이 차별받지 않도록 해야 하며, 임신, 출산 및 이성교제 등의 사유로 자퇴 권고, 전학, 퇴학 등 과도한 학습권 침해가 일어나지 않도록 해야 한다.</p></div><div class="new"><b class="lab">개정안</b><p>제6조(학교 구성원의 책무)</p><p>① 학생 및 학교의 장과 교원, 학부모 등 보호자(이하 “보호자”)는 상호 간에 권리를 존중하고 타인의 권리를 부정하거나 침해하지 않도록 노력해야 한다.</p><p>② 장애학생 및 다문화 학생들이 차별받지 않도록 해야 하며, 임신, 출산 및 이성교제 등의 사유로<ins> </ins><del>자퇴 권고, 전학, 퇴학 등</del> 과도한 학습권 침해가 일어나지 않도록 해야 한다.</p></div></div></details><details class="art"><summary><span class="at">제9조(생활교육의 방식)</span><span class="as">긴급한 경우의 제지를 &quot;방어 및 보호를 위한 제지&quot;로 변경</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제9조(생활교육의 방식)</p><p>4. (훈육) 학교의 장과 교원은 학생이 수업을 방해하거나 조언, 주의 등 정당한 생활지도에 불응하는 경우, 법령과 학칙에 따른 금지된 행동을 하는 경우, 지시, 제지, 분리, 물품 분리보관 등의 훈육을 할 수 있다. 특히 자신 또는 타인의 생명·신체에 위해를 끼치거나 재산에 중대한 손해를 끼칠 우려가 있는 긴급한 경우 학생의 행위를 물리적으로 제지할 수 있다. (중략)</p></div><div class="new"><b class="lab">개정안</b><p>제9조(생활교육의 방식)</p><p>4. (훈육) 학교의 장과 교원은 학생이 수업을 방해하거나 조언, 주의 등 정당한 생활지도에 불응하는 경우, 법령과 학칙에 따른 금지된 행동을 하는 경우, 지시, <del>제지, 분리,</del> 물품 분리보관 등의 훈육을 할 수 있다. 특히 자신 또는 타인의 생명·신체에 위해를 끼치거나 재산에 중대한 손해를 끼칠 우려가 있는 긴급한 경우, <ins>학생의 행위에 대하여 방어 및 보호를 위한 제지를 할 수 있다.</ins></p></div></div></details><details class="art"><summary><span class="at">제10조(휴식시간)</span><span class="as">② 정규수업 외 분리 관련 문장 삭제</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제10조(휴식시간)</p><p>② 학교의 장과 교원은 학생 의사에 반하여 정규 교육 과정 이외의 교육활동을 실시하는 등으로 학생의 휴식권을 침해하여서는 안 된다. 제20조에 따라 정규수업 이외의 시간에 학생을 특정 장소로 분리할 때에는 학생의 휴식권이 과도하게 침해되지 않도록 주의하여야 한다.＜신설 2026.2.10.&gt;</p></div><div class="new"><b class="lab">개정안</b><p>제10조(휴식시간)</p><p>② 학교의 장과 교원은 학생 의사에 반하여 정규 교육 과정 이외의 교육활동을 실시하는 등으로 학생의 휴식권을 침해하여서는 안 된다. <del>제20조에 따라 정규수업 이외의 시간에 학생을 특정 장소로 분리할 때에는 학생의 휴식권이 과도하게 침해되지 않도록 주의하여야 한다.＜신설 2026.2.10.&gt;</del></p></div></div></details><details class="art"><summary><span class="at">제20조(보건 및 안전)</span><span class="as">②·③ 긴급한 경우의 제지 조항 삭제</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제20조(보건 및 안전)</p><p>② 학교의 장과 교원은 학생이 자신 또는 타인의 생명·신체에 위해를 끼치거나 재산에 중대한 손해를 끼칠 우려가 있는 긴급한 경우 학생의 행위를 물리적으로 제지할 수 있다. 이 경우 학교의 장과 교원은 교직원에게 도움을 요청하거나 주변 학생에게 신고를 요청할 수 있다.</p><p>③ 제2항에 따른 물리적 제지가 있는 경우, 해당 교원은 이를 학교의 장에게 지체 없이 보고해야 하며, 학교의 장은 그 사실을 보호자에게 신속히 알려야 한다.</p></div><div class="new"><b class="lab">개정안</b><p>제20조(보건 및 안전)</p><p><del>② 학교의 장과 교원은 학생이 자신 또는 타인의 생명·신체에 위해를 끼치거나 재산에 중대한 손해를 끼칠 우려가 있는 긴급한 경우 학생의 행위의 방어 및 보호를 위하여 제지할 수 있다. 이 경우 학교의 장과 교원은 교직원에게 도움을 요청하거나 주변 학생에게 신고를 요청할 수 있다.</del></p><p><del>  ③ 제2항에 따른 방어 및 보호를 위한 제지가 있는 경우, 해당 교원은 이를 학교의 장에게 지체 없이 보고해야 하며, 학교의 장은 그 사실을 보호자에게 신속히 알려야 한다.</del></p></div></div></details><details class="art"><summary><span class="at">제21조(개별학생교육지원)</span><span class="as">&quot;교육활동 중 학생 분리&quot; → &quot;개별학생교육지원&quot;(「초·중등교육법」 제20조의4), 정규수업 외 분리(4호) 삭제, 요건·공간·보고·가정학습 정비</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제21조(교육활동 중 학생 분리) ① 학교의 장과 교원은 학생이 교육활동을 방해하여 다른 학생들의 학습권 보호가 필요하다고 판단하는 경우, 다음 각 호의 방법에 따라 해당 학생을 분리할 수 있다.</p><p>1. 수업시간 중 교실 내 다른 좌석으로의 이동</p><p>2. 수업시간 중 교실 내 지정된 위치로의 분리</p><p>3. 수업시간 중 교실 밖 지정된 장소로의 분리</p><p>4. 정규수업 외의 시간에 특정 장소로의 분리</p><p>② 제1항 제3호와 제4호의 학생 분리에 따른 요건, 분리장소와 시간, 방법 등은 다음과 같이 적용한다.</p><table class="ct"><tr><td><p>생활교육</p></td><td colspan="2"><p>요건</p></td><td><p>분리장소(시간)</p></td><td><p>절차 및 방법</p></td><td><p>학습지원</p></td></tr><tr><td rowspan="2"><p>3호</p><p>수업 시간 중 교실 밖 지정된 장소로의 분리</p></td><td><p>가</p></td><td><p>1호 또는 2호 지도에도 불구하고 교육 활동을 지속 방해할 경우</p></td><td><p>학생을 지도, 감독할 수 있는 개방된 교실 밖 복도</p><p>(수업 시간 내 일부)</p></td><td><p>학생에게 수업 방해 금지, 자리 이동 금지 등 주의를 준 후 실시</p><p>자기 책상과 의자를 복도로 옮겨 성찰과제를 수행하도록 할 수 있음</p></td><td><p>수업 참여,</p><p>필요시</p><p>성찰 과제</p><p>부여 가능</p></td></tr><tr><td><p>나</p></td><td><p>① 수업 중 학생 간 물리적 다툼으로 수업을 방해하는 경우 또는</p><p>② 1호 또는 2호 지도에도 불구하고 교육활동을 지속 방해할 경우</p></td><td><p>언서림 및 지도교원 지정장소(해당 수업 종료 시 까지)</p></td><td><p>교원이 배움터지킴이에게 학생 인계 요청</p><p>배움터지킴이는 지도교원에게 연락을 취하고, 해당 학생을 분리 장소로 인계함</p><p>지도교원은 교감, 생활·인권부장, 학년부장, 생활지도 담당 교사, 상담교사 등 상황에 따라 다양하게 운영함</p><p>담임교사는 보호자에게 관련 내용을 안내하고 필요시 추수 지도를 할 수 있다는 것을 안내</p></td><td><p>필요시</p><p>성찰 과제</p><p>부여 가능</p></td></tr><tr><td><p>4호</p><p>정규수업 이외의 시간에 특정 장소로의 분리</p></td><td><p>가</p></td><td><p>① 3호 ‘나’의 지도를 성실히 따르지 않는</p><p>경우</p><p>또는</p><p>② 학교폭력 사안 처리 및 지도가 필요한 경우</p></td><td><p>언서림 및 지도교원 지정장소(60분 이내)</p></td><td><p>점심시간 활용 시 식사에 필요한 최소시간(20분) 보장</p><p>정규수업이 끝난 뒤 학생을 남겨 교육하고자 하는 경우 보호자에게 지도 시간과 사유를 사전에 통지</p></td><td><p>필요시 성찰 과제</p><p>부여 가능</p></td></tr></table><p>③ 제1항 제3호 및 제4호에 따른 분리 시 분리 요청 교원은 필요 시 분리 학생에게 ‘성찰 과제 부여’ 또는 ‘학생상담’ 등을 실시하고 학생 분리 내용을 학교의 장에게 보고한다.</p><p>④ 교원은 제1항 제3호, 제4호에 따라 생활교육을 한 경우 지도의 일시 및 경위 등을 학교의 장에게 보고해야 하며, 학교의 장은 그 사실을 보호자에게 알려야 한다.</p><p>⑤ 학교의 장은 학생이 제1항에 따른 분리를 거부하거나 1일 2회 이상 분리를 실시하였음에도 학생이 지속적으로 교육활동을 방해하여 다른 학생들의 학습권 보호가 필요하다고 판단하는 경우, 보호자에게 학생인계를 요청하여 가정학습을 하게 할 수 있다.</p></div><div class="new"><b class="lab">개정안</b><p><ins>제21조(개별학생교육지원)</ins> ① 학교의 장과 교원은 학생이 교육활동을 방해하여 다른 학생들의 학습권 보호가 필요하다고 판단하는 경우 <ins>「초·중등교육법」 제20조의4에 따라 다음 각 호의 방법으로 개별학생교육지원을 할 수 있다.</ins></p><p>1. 수업시간 중 교실 내 다른 좌석으로의 이동</p><p>2. 수업시간 중 교실 내 지정된 위치로의 분리<ins>(실외 </ins></p><p><ins>  교육활동 시 학습집단으로부터의 분리를 포함한다.)</ins></p><p>3. 수업시간 중 교실 밖 지정된 공간으로의 분리</p><p><ins> 4. 삭제</ins></p><p><ins>② 제1항제3호는 교원이 2회 이상 주의를 주었음에도 방해 행위를 반복·지속하거나, 고성 또는 폭력적 언행 등으로 수업을 심각하게 방해하는 경우에 실시한다.</ins></p><p><ins>③ 제1항제3호의 공간은 학교의 장이 지정한, 상담과 학습이 가능한 공간(교장·교감실, 교무실, 성찰교실, 학교 내 유휴교실 등 사안의 경중 및 학교 여건과 수업 환경 등을 반영하여 지정)으로 한다. 이 공간에는 교감, 생활지도부장, 학년부장, 상담교사, 해당 시간 수업이 없는 교사 등 지정 교원이 함께 있으면서 상담 또는 학습지원(해당 교과 과제, 교과서 활용 학습, 성찰활동 등)을 한다. 실시 기간은 해당 수업 종료 시까지로 하되, 수업 복귀가 가능하면 즉시 복귀시킨다.</ins></p><p><ins>④ 교원은 제1항제3호를 실시한 경우 일시·경위를 학교의 장에게 보고하고, 학교의 장은 보호자에게 알린다.</ins></p><p><ins>⑤ 학교의 장은 학생이 개별학생교육지원을 거부하거나, 개별학생교육지원에도 불구하고 지속·반복적으로 교육활동을 방해하는 경우 보호자에게 학생 인계를 요청하여 가정학습을 하게 할 수 있다. 이 경우 수업 결손 예방 또는 행동 개선을 위한 과제를 부여하며, 가정학습 기간은 출석으로 인정한다.</ins></p></div></div></details><details class="art"><summary><span class="at">제22조(생활교육위원회의 구성)</span><span class="as">담임교사·학부모 대표 비상임위원 삭제, 부서 명칭 &quot;생활지도부&quot;로 변경, 담임교사 의견 청취(⑥) 신설, 제24조의2(제척·기피·회피) 신설</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제22조(생활교육위원회의 구성) ① 학생의 생활교육 및 징계 등에 관한 사항을 심의·의결하기 위하여 생활교육위원회(이하 ‘위원회’라 한다)와 생활교육소위원회(이하 ‘소위원회’라 한다)를 둔다.</p><p>② 위원회는 교감, 생활·인권부장, 각 학년 부장, 상담교사, 생활·인권부 교사 등 10명 이하로 구성하며, 특정한 학생에 대한 생활교육위원회 협의 시에는 그 학생의 소속 학급 담임교사 또는 학부모 대표를 비상임 위원으로 참석시킬 수 있다.</p><p>③ 교감이 위원장이 되고, 생활·인권부장이 간사가 되어 사무를 주관한다.</p><p>④ 생활교육의 효율성을 위해 생활교육소위원회를 구성한다.</p><p>⑤ 소위원회는 생활·인권부장이 위원장이 되고, 생활·인권부 교사, 해당 사안 학년 부장교사를 위원으로 한다.</p></div><div class="new"><b class="lab">개정안</b><p>제22조(생활교육위원회의 구성) ① 학생의 생활교육 및 징계 등에 관한 사항을 심의·의결하기 위하여 생활교육위원회(이하 ‘위원회’라 한다)와 생활교육소위원회(이하 ‘소위원회’라 한다)를 둔다.</p><p><ins>② 위원회는 교감, 생활지도부장, 각 학년 부장, 상담교사, 생활지도부 교사 등 10명 이하로 구성한다.</ins></p><p>③ 교감이 위원장이 되고, <ins>생활지도부</ins>장이 간사가 되어 사무를 주관한다.</p><p>④ 생활교육의 효율성을 위해 생활교육소위원회를 구성한다.</p><p>⑤ 소위원회는 <ins>생활지도부</ins>장이 위원장이 되고, 생활지도부 교사, 해당 사안 학년 부장교사를 위원으로 한다.</p><p><ins>⑥위원회는 심의 전에 해당 학생의 담임교사(또는 상담교사)로부터 학교생활 전반에 대한 의견을 청취할 수 있다. 이 경우 의견 청취는 의견서로 대신할 수 있다.</ins></p><p><ins>제24조의2(제척·기피·회피) ① 위원이 징계대상자와 친족이거나 친족이었던 경우, 또는 해당 징계 조치에 관여한 경우에는 해당 사건에서 제척된다. ② 학생 등은 위원이 불공정한 결정을 할 우려가 있는 상당한 사유가 있으면 서면으로 기피를 신청할 수 있으며, 기피 여부는 위원회 의결로 결정한다. ③ 위원은 제1항 또는 제2항의 사유에 해당하면 스스로 회피할 수 있다.</ins></p></div></div></details><details class="art"><summary><span class="at">제25조(징계 등 절차에서의 권리)</span><span class="as">출석 요구 시 사전 서면 통지, 불출석 확인서, 충분한 진술 기회 보장 신설</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제25조(징계 등 절차에서의 권리) ① 학생의 징계는 징계사유에 대한 사전 통지, 공정한 심의기구의 구성, 소명기회의 보장, 대리인 선임권 보장, 재심요청권의 보장 등 정당한 규정과 적법절차에 따라 이루어져야 한다.</p><p>② 각 위원회는 학생 또는 보호자의 의견진술 기회를 부여한다.</p><p>③ 학교의 장은 징계와 그 전후의 절차에서 징계대상 학생의 회복과 복귀를 목표로 하여야 하며, 그것을 위하여 지역사회, 보호자 등과 협력하여야 한다.</p><p>④ 학교의 장은 징계 대상 학생을 식별할 수 있는 표현이나 방법을 사용하여 징계내용을 공고하여서는 아니 된다.</p></div><div class="new"><b class="lab">개정안</b><p>제25조(징계 등 절차에서의 권리) ① 학생의 징계는 징계사유에 대한 사전 통지, 공정한 심의기구의 구성, 소명기회의 보장, 대리인 선임권 보장, 재심요청권의 보장 등 정당한 규정과 적법절차에 따라 이루어져야 한다.</p><p><ins>② 위원회(소위원회를 포함한다)가 학생 및 보호자(이하 &quot;학생 등&quot;)의 출석을 요구하는 경우 서면(부득이한 경우 말)으로 하되, 회의 일시·장소, 징계 절차를 개시한 이유, 의견진술 및 자료 제출 방법에 대해 사전에 알려야 한다.</ins></p><p><ins>③ 학생 등이 출석하여 진술하기를 원하지 아니할 때에는 ‘불출석 확인서(학생·보호자 서면 의견서)’를 받은 후 서면 심사로 의결할 수 있다.</ins></p><p><ins>④ 위원회는 학생 등에게 진술 기회를 충분히 주어야 하며, 학생 등은 말 또는 의견서로 자기에게 이익이 되는 사실을 진술하거나 증거를 제출할 수 있다.</ins></p><p><ins>⑤</ins> 학교의 장은 징계와 그 전후의 절차에서 징계대상 학생의 회복과 복귀를 목표로 하여야 하며, 그것을 위하여 지역사회, 보호자 등과 협력하여야 한다.</p><p><ins>⑥</ins> 학교의 장은 징계 대상 학생을 식별할 수 있는 표현이나 방법을 사용하여 징계내용을 공고하여서는 아니 된다.</p></div></div></details><details class="art"><summary><span class="at">제28조(징계의 방법)</span><span class="as">징계 방법 문구 정비</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제28조(징계의 방법) ① ‘학교 내 봉사’는 학생을 등교시켜 수업을 받게 하며, 일과 외 시간에 담당교사의 지도를 받아 학교 내에서 봉사활동을 하게 한다.</p><p>② ‘사회봉사’는 학생을 지역 행정기관, 공공기관, 사회복지기관 등에서 봉사활동을 하도록 한다. 그 일부나 전부를 일과 중에 교내에서 실시할 수 있다.</p><p>③ ‘특별교육 이수’는 교육감이 설치·운영하는 특별교육 과정을 이수하거나 교육감이 위탁교육을 계약한 특별교육 기관의 교육이나 상담치료를 받아 개별 교육을 이수해야 한다. 그 일부나 전부를 일과 중에 교내에서 실시하게 하거나 사회봉사로 대체할 수 있다.</p><p>④ ‘출석정지’에 대한 생활교육은 다음 각 호와 같다.</p><p>1. 학교에서 제공하는 프로그램이나 보호자의 책임하에 가정교육 프로그램을 운영하도록 한다.</p><p>2. 출석정지 기간에는 교육감이 지정하는 기관(Wee센터, 위탁형 대안학교 등)에 위탁하여 상담치료 등 특별교육을 제공해야 한다. 학생의 출석정지 기간은 학교생활기록부의 출결상황란에 ‘미인정결석’ 일수에 산입하여 기재하고, 학업성적관리규정이 정한 장기결석 일수에 도달한 경우 출결 특기사항 란에 사유를 기재한다.</p></div><div class="new"><b class="lab">개정안</b><p>제28조(징계의 방법) ① ‘학교 내 봉사’는 학생을 등교시켜 수업을 받게 하며, 일과 외 시간에 담당교사의 지도를 받아 학교 내에서 봉사활동을 하게 한다.</p><p>② ‘사회봉사’는 학생을 지역 행정기관, 공공기관, 사회복지기관 등에서 봉사활동을 하도록 한다. <del>그 일부나 전부를 일과 중에 교내에서 실시할 수 있다.</del></p><p>③ ‘특별교육 이수’는 교육감이 설치·운영하는 특별교육 과정을 이수하거나 교육감이 위탁교육을 계약한 특별교육 기관의 교육이나 상담<del>치료</del>를 받아 개별 교육을 이수해야 한다. 그 일부나 전부를 일과 중에 교내에서 실시<del>하게 하거나 사회봉사로 대체할 수 있다.</del><ins>한다. </ins></p><p>④ ‘출석정지’에 대한 생활교육은 다음 각 호와 같다.</p><p>1. 학교에서 제공하는 프로그램이나 보호자의 책임하에 가정교육 프로그램을 운영하도록 한다.</p><p>2. 출석정지 기간에는 교육감이 지정하는 기관(Wee센터, 위탁형 대안학교 등)에 위탁하여 상담치료 등 특별교육을 제공해야 한다. 학생의 출석정지 기간은 학교생활기록부의 출결상황란에 ‘미인정결석’ 일수에 산입하여 기재<del>하고, 학업성적관리규정이 정한 장기결석 일수에 도달한 경우 출결 특기사항 란에 사유를 기재한다.</del><ins>한다.</ins></p></div></div></details><details class="art"><summary><span class="at">제31조(징계의 유보, 경감, 해제, 가중 등)</span><span class="as">동일 사안 2회 이상 가중 처벌(④) 삭제, 문구 정비 및 항 번호 정리</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제31조(징계의 유보, 경감, 해제, 가중 등)</p><p>② 학생에 대한 징계 양정은 사안의 경중과 학교 여건 등을 고려하여 가감할 수 있다.</p><p>③ 학교의 장은 징계 완료 전이라도 뉘우침이 뚜렷하다고 인정될 경우에는 처벌의 경감 및 그 기간을 단축하거나 해제할 수 있다.</p><p>④ 동일한 학년에서 같은 종류의 사안으로 2회 이상 징계 시 가중 처벌할 수 있다.</p><p>⑤ 징계 중에 있는 학생이 징계 사안이 되는 행위를 하거나 성실히 이행하지 않을 경우 재차 징계 심의를 요구할 수 있다.</p><p>⑥ 징계 기준 이외의 사안은 생활교육위원회에서 심의·의결한다.</p></div><div class="new"><b class="lab">개정안</b><p>제31조(징계의 유보, 경감, 해제, 가중 등)</p><p>② 학생에 대한 징계 양정은 사안의 경중과 학교 여건 등을 고려<del>하여 가감할 수 있다.</del><ins>한다.</ins></p><p>③ 학교의 장은 징계 완료 전이라도 뉘우침이 뚜렷하다고 인정될 경우에는 처벌의 경감 및 그 기간을 단축하거나 해제할 수 있다.</p><p><del>④ 동일한 학년에서 같은 종류의 사안으로 2회 이상 징계 시 가중 처벌할 수 있다.</del></p><p><del>⑤</del><ins>④</ins> 징계 중에 있는 학생이 징계 사안이 되는 행위를 하거나 성실히 이행하지 않을 경우 재차 징계 심의를 하여 다음 단계의 징계를 줄 수 있다.</p><p><del>⑥</del><ins>⑤</ins> 징계 기준 이외의 사안은 생활교육위원회에서 심의·의결한다.</p></div></div></details><details class="art"><summary><span class="at">제32조(징계에 대한 재심의 및 재심 요구)</span><span class="as">재심의 대상 조문을 제30조로 정정</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제32조(징계에 대한 재심의 및 재심 요구) ① 제24조의 징계 결정에 대하여 학생 또는 보호자는 그 조치를 받은 날부터 5일 이내에 학교의 장에게 재심의를 청구할 수 있으며 징계 조치의 집행은 재심의 결정까지 그 효력을 중지한다.</p></div><div class="new"><b class="lab">개정안</b><p>제32조(징계에 대한 재심의 및 재심 요구) ①<ins> 제30조의 징계 결정에 대하여 </ins>학생 또는 보호자는 그 조치를 받은 날부터 5일 이내에 학교의 장에게 재심의를 청구할 수 있으며 징계 조치의 집행은 재심의 결정까지 그 효력을 중지한다.</p></div></div></details><details class="art"><summary><span class="at">제33조(사후 조치)</span><span class="as">&quot;선별적으로&quot; 문구 삭제</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제33조(사후 조치) ① 담임교사와 상담교사는 징계에서 종료된 학생을 지속적으로 관찰·지도한다.</p><p>② 퇴학 처분을 받은 자는 초·중등교육법시행령 제92조에 의거하여 선별적으로 재입학이나 편입학할 수 있다.</p><p>③ 학교의 장은 퇴학처분을 받은 자에 대해서는 대안교육, 재입학 및 편입학, 검정고시, 방송통신고등학교 등 학업을 계속할 수 있는 기회를 안내해야 한다.</p></div><div class="new"><b class="lab">개정안</b><p>제33조(사후 조치) ① 담임교사와 상담교사는 징계에서 종료된 학생을 지속적으로 관찰·지도한다.</p><p>② 퇴학 처분을 받은 자는 초·중등교육법시행령 제92조에 의거하여 <del>선별적으로</del> 재입학이나 편입학할 수 있다.</p><p>③ 학교의 장은 퇴학처분을 받은 자에 대해서는 대안교육, 재입학 및 편입학, 검정고시, 방송통신고등학교 등 학업을 계속할 수 있는 기회를 안내해야 한다.</p></div></div></details><details class="art"><summary><span class="at">제35조(운영 방침)</span><span class="as">상·벌점 기준표에 따른 부과로 변경, &quot;가급적 벌점 미부여&quot;(④) 삭제</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제35조(운영 방침) ① 기본생활 습관과 인성 지도에 그 목적이 있으므로 생활교육(소)위원회 회부 전까지 운영하는 것을 원칙으로 하며, 반복적으로 위반하거나 부득이한 경우에는 생활교육(소)위원회를 개최하여 징계할 수 있다.</p><p>② 포상·학생생활 규정을 적용하기에 다소 경미한 사안에 대해서는 상․벌점을 부과한다.</p><p>③ 모든 교원들이 공정하고 일관성 있게 점수를 부여한다.</p><p>④ 문제 행동 발생 시 학생이 즉시 잘못을 인정하고 수정할 때에는 가급적 벌점을 부여하지 않는다.</p><p>⑤ 상‧벌점 누계의 유효기간은 해당 학년도 1년으로 종결한다.</p><p>⑥ 상‧벌점 점수는 전 교사가 확인‧점검할 수 있도록 한다.</p></div><div class="new"><b class="lab">개정안</b><p>제35조(운영 방침) ① 기본생활 습관과 인성 지도에 그 목적이 있으므로 생활교육(소)위원회 회부 전까지 운영하는 것을 원칙으로 하며, 반복적으로 위반<del>하거나 부득이한</del><ins> 한 </ins>경우에는 생활교육(소)위원회를 개최하여 징계할 수 있다.</p><p><ins> ② 상·벌점 기준표에 의거 상·벌점을 부과한다.</ins></p><p>③ 모든 교원들이 공정하고 일관성 있게 점수를 부여한다.</p><p><del> ④ 문제 행동 발생 시 학생이 즉시 잘못을 인정하고 수정할 때에는 가급적 벌점을 부여하지 않는다.</del></p><p><del>⑤</del><ins>④</ins> 상‧벌점 누계의 유효기간은 해당 학년도 1년으로 종결한다.</p><p><del>⑥</del><ins>⑤</ins> 상‧벌점 점수는 전 교사가 확인<del>‧점검</del>할 수 있도록 한다.</p></div></div></details><details class="art"><summary><span class="at">제37조(운영 방법)</span><span class="as">벌점 경감 프로그램(봉사 1시간당 1점, 3점 이내) 정비</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제37조(운영 방법)</p><p>④ 벌점이 10점에 도달하기 전에 본인의 희망에 따라 봉사활동 1시간당 1점씩 경감(3점 이내)할 수 있으며, 생활·인권부에서 지정한 시간과 장소에서 봉사활동을 실시한다.</p></div><div class="new"><b class="lab">개정안</b><p>제37조(운영 방법) <ins>④ 벌점 경감 프로그램으로 생활지도부에서 지정한 시간과 장소에서 봉사활동을 실시하여 1시간당 1점씩 경감(3점 이내)한다. 단, 벌점이 10점에 도달하기 전에 본인의 희망에 따라 경감 할 수 있다.</ins></p></div></div></details><details class="art"><summary><span class="at">제38조(학생 자치법정 구성·운영)</span><span class="as">학생 자치법정 조항 삭제</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제38조(학생 자치법정 구성·운영)</p><p>① 학생 자치법정은 학생회에서 자치적으로 구성한다.</p><p>② 학생자치법정은 이의신청된 벌점에 대하여 3일 이내에 심의하여 통보한다. 학생자치법정을 개최할 수 없는 경우 생활·인권부장이 그 임무를 대신한다.</p></div><div class="new"><b class="lab">개정안</b><p><del>제38조(학생 자치법정 구성·운영) </del></p><p><del>  ① 학생 자치법정은 학생회에서 자치적으로 구성한다. </del></p><p><del>  ② 학생자치법정은 이의신청된 벌점에 대하여 3일 이내에 심의하여 통보한다. 학생자치법정을 개최할 수 없는 경우 생활·인권부장이 그 임무를 대신한다.</del></p></div></div></details><details class="art"><summary><span class="at">제38조(교육)</span><span class="as">조 번호 변경 (제39조 → 제38조)</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제39조(교육) 학생 생활 평점제 이해 교육은 학교생활 안내 책자와 학급회 시간 등을 이용하여 담임교사가 매 학기 초에 1회 이상 실시한다.</p></div><div class="new"><b class="lab">개정안</b><p>제<del>39</del><ins>38</ins>조(교육) 학생 생활 평점제 이해 교육은 학교생활 안내 책자와 학급회 시간 등을 이용하여 담임교사가 매 학기 초에 1회 이상 실시한다.</p></div></div></details><details class="art"><summary><span class="at">제39조(지도상 유의점)</span><span class="as">조 번호 변경 (제40조 → 제39조)</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>제40조(지도상 유의점) ① 전체 교사의 능동적 참여가 새로운 교풍 확립을 위한 학생 생활 평점제의 성패를 좌우한다는 의식을 갖고 적극적으로 참여하여야 한다.</p><p>② 학생 생활 평점제가 적용되는 항목은 경중의 차이는 있으나 위반 사례가 빈번하여 생활지도상 방치할 수 없는 사안임을 유념하여 지도하고 격려한다.</p></div><div class="new"><b class="lab">개정안</b><p>제<del>40</del><ins>39</ins>조(지도상 유의점) ① 전체 교사의 능동적 참여가 새로운 교풍 확립을 위한 학생 생활 평점제의 성패를 좌우한다는 의식을 갖고 적극적으로 참여하여야 한다.</p><p>② 학생 생활 평점제가 적용되는 항목은 경중의 차이는 있으나 위반 사례가 빈번하여 생활지도상 방치할 수 없는 사안임을 유념하여 지도하고 격려한다.</p></div></div></details><details class="art"><summary><span class="at">제4장 학생생활규정 제·개정 규정</span><span class="as">학생생활규정 제·개정 규정(제40조~제45조)</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p class="mut">(해당 없음)</p></div><div class="new"><b class="lab">개정안</b><p>제4장 학생생활규정 제·개정 규정</p><p><del>제40조(제·개정위원회의 구성·운영) </del> ① 학교의 장은 학생생활규정을 제·개정하기 위하여 학생, 학부모 및 교원 대표로 구성된 학생생활규정 제·개정위원회(이하, “제·개정위원회”)를 구성한다.</p><p>② 제·개정위원회의 교원위원은 교직원 회의에서 민주적 절차에 따라 선출하되 학교장을 제외한 교원 중에서 선출한다. 제·개정위원회의 학생 대표는 특정 학년에 치우치지 않게 구성하며 민주적 절차에 따라 선출한다. 다만 불가피한 때에만 학생회 대의기구를 통하여 선출할 수 있다. 제·개정위원회의 학부모 위원은 학부모회에서 선출한다.</p><p>③ 제·개정위원회는 5명 이상 10명 이내 위원으로 구성하되, 학생 위원의 수가 전체 위원의 1/3 이상이 되어야 한다. 위원장은 위원 중에서 호선한다.</p><p>④ 제·개정위원회의 위원은 학교의 장이 위촉하며, 그 임기는 2년으로 하되 연임할 수 있다. 다만, 위원의 사임 등으로 인하여 새로이 위촉된 위원의 임기는 전임자의 잔여 임기로 한다.</p><p>⑤ 제·개정위원회는 재적위원 과반수의 출석으로 개의하고, 출석위원 과반수의 찬성으로 의결한다.</p><p>⑥ 제·개정위원회는 회의 안건과 관련된 의견수렴, 문헌조사를 실시하며, 학교 관계자, 학부모 대표, 학생 대표 및 기타 위원회의 의결로써 결정된 자를 출석하게 할 수 있다.</p><p>⑦ 제·개정위원회는 설문조사, 토론회, 공청회 등의 방법으로 전체 학생을 비롯한 교육 3주체의 의견을 수렴하는 절차를 진행하여 그 결과를 반영해야 한다. 다만 학생자치조직의 요구가 있거나 학생생활규정의 제·개정안에 서울학생인권조례 제12조, 제13조 및 제17조에서 보장하는 학생의 권리를 제한하는 내용이 포함되어 있을 때에는 반드시 전체 학생의 의견을 수렴할 수 있는 학내 공청회 및 그에 준하는 절차를 거쳐 그 결과를 반영하여야 한다.</p><p>⑧  학교의 장은 학교 규정 제·개정에 대한 심의 절차에서 학생 또는 학생자치조직의 의견 제출권을 보장해야 하며 자신과 타인의 인권을 존중·보호·실현하는 방향으로 학칙 등 학교 규정을 제·개정하여야 한다.</p><p><del>제41조(개정안의 발의) </del>① 다음 각 호의 어느 하나에 해당하는 경우 학생생활규정에 대한 개정을 발의할 수 있으며, 발의에 대한 기준은 학교 상황에 따라 정할 수 있다.</p><p>1. 제·개정위원회 재적 위원 1/2 이상의 동의</p><p>2. 재직 교원 1/3 이상의 동의</p><p>3. 학생 또는 학생 대의원 1/3 이상의 동의</p><p>4. 보호자(학부모)회 위원 1/3 이상의 동의</p><p>5. 관련 법령, 지침 등의 개정으로 인한 학교의 장 발의</p><p>② 제1항에 따른 발의 시기는 학생의 학습활동 등을 고려하여 가능한 시기(학기말 또는 학년말 등)로 하되, 관련 법령, 지침 등의 개정으로 인하여 개정의 필요가 있을 때에는 예외로 한다.</p><p><del>제42조(문헌조사 및 의견수렴) </del>① 제·개정위원회에서는 개정안에 대한 적법성, 타당성 등을 검토하고 의견수렴을 위하여 설문조사, 토론회, 공청회 등 필요한 조치를 취해야 한다.</p><p>② 제1항에 의한 문헌조사 및 의견수렴의 구체적인 절차와 방법은 위원회에서 결정한다.</p><p>③ 학생, 학부모 및 교원의 의사 반영 비율은 학교 규정에 따라 필요시 학생생활규정 제·개정위원회에서 정한다.</p><p><del>제43조(심의 및 결정)  ① 제·개정위원회는 개정안을 확정하여 학교운영위원회에 심의·자문을 요청한다.</del></p><p>② 학교운영위원회의 심의·자문 및 학교의 장의 결정 절차는 학교운영위원회의 규정을 따른다.</p><p>③ 학교운영위원회의 학생 규정 제·개정 심의 시 학생 대표 등을 회의에 참석하게 하여 의견을 들을 수 있다.</p><p><del>제44조(교육 및 연수) 학교의 장은 제·개정된 학생생활규정을 공포하고, 학생 및 교직원을 대상으로 교육 및 연수를 실시하며, 보호자에게 학교 게시판, 홈페이지 및 가정통신문 등으로 제·개정 사실을 안내한다.</del></p><p><del>제45조(적용 및 환류) 학교의 장은 학생생활규정에 대한 의견수렴 및 분석을 주기적으로 실시하고, 학생생활규정의 준수 및 실천 정도를 평가하는 등 상시 개정 체제에 필요한 준거를 마련한다.</del></p></div></div></details><details class="art"><summary><span class="at">서식1·2</span><span class="as">근거 조항 변경</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>서식1·2 근거 본 교원은 「교원의 학생 생활지도에 관한 고시」 제12조 제9항, 학생생활규정 제13조에 따라,</p></div><div class="new"><b class="lab">개정안</b><p>서식1·2 근거 <ins>본 교원은 「교원의 학생 생활지도에 관한 고시」 제12조⑤, 학생생활규정 제16조, 제17조에 따라, </ins></p></div></div></details><details class="art"><summary><span class="at">서식 3</span><span class="as">서식 명칭 &quot;개별학생교육지원 대상 학생 관리대장&quot;으로 변경</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>서식 3 일시 분리장소(성찰실) 분리 지도 대장</p></div><div class="new"><b class="lab">개정안</b><p><ins>서식 3 개별학생교육지원 대상 학생 관리대장</ins></p></div></div></details><details class="art"><summary><span class="at">서식 5</span><span class="as">근거를 「초·중등교육법」 제20조의4 제4항 등으로 변경</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>서식 5</p><p>학생생활지도에 관한 고시 제12조(훈육)제6항제3호 및</p><p>제4호에 따른</p></div><div class="new"><b class="lab">개정안</b><p><ins>서식 5 </ins></p><p><ins>「초·중등교육법」 제20조의4 제4항 및 「교원의 학생생</ins></p><p><ins>활지도에 관한 고시」에 따라</ins></p></div></div></details><details class="art"><summary><span class="at">서식 6</span><span class="as">9·10호 삭제</span></summary><div class="cmp2"><div class="cur"><b class="lab">현행</b><p>서식 6</p><p>9. 성실하게 수행하지 않을 경우 추가적인 시간이 부</p><p>여될 수 있습니다.</p><p>10. 학생이 이를 거부할 경우 학칙에 따라 추가 제재</p><p>를 받을 수 있습니다.</p></div><div class="new"><b class="lab">개정안</b><p>서식 6</p><p><ins>9. 삭제</ins></p><p><ins>10. 삭제</ins></p></div></div></details>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="opinion" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>⑤ 의견 제출</h2>
+    <p id="opText"><b>기간: <span id="opPeriod">12. 3.(목) ~ 12. 8.(화)</span></b><br>개정(안)을 더 다듬기 위한 <b>보완 의견</b>을 받습니다. 학교지정복과 상·벌점표는 '개정(안)대로 좋음' 또는 '보완 의견 있음'을 고르고, 스마트폰 수거는 제출·보관·반환 등 운영 방법에 대한 의견을 적어 주세요. 법령 정비 사항에 대한 의견은 '기타 의견'에 적어 주세요.</p>
+    <p class="small mut">※ 스마트폰 수거 <b>찬반</b>은 12. 16.(수)~18.(금)에 이 페이지에서 별도 투표로 진행합니다.</p>
+    <p class="warn">실명으로 작성해 주세요. 제출된 의견은 공개되지 않으며 제·개정 위원회만 열람합니다. 비방·욕설이 담긴 의견은 검토에서 제외됩니다.</p>
+    <div class="btns"><a class="btn pri" id="opBtn" href="https://forms.gle/yr7zDPdNLCB9Q6bk6" target="_blank" rel="noopener">의견 제출하기 (구글폼)</a></div>
+  </div>
+</section>
+
+<section class="band" id="vote">
+  <div class="wrap">
+    <h2>⑥ 스마트폰 수거 찬반투표</h2>
+    <p><b>12. 16.(수) ~ 12. 18.(금)</b> · 반영 비율 학부모 40% · 학생 30% · 교직원 30%</p>
+    <div id="voteArea"></div>
+    <div class="card" style="margin-top:18px" id="statArea"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>링크를 단톡방에 공유해도 되나요?</summary><p>네. 학생용·학부모용·교직원용으로 나뉘어 있으니 <b>같은 구분끼리만</b> 공유해 주세요.</p></details>
+    <details><summary>자녀가 두 명이면 어떻게 투표하나요?</summary><p>학부모 투표는 <b>자녀 1명당 1표</b>입니다. 자녀별로 각각 투표해 주세요. 한 자녀에 대해 보호자 중 <b>한 분만</b> 투표하실 수 있습니다.</p></details>
+    <details><summary>입력한 이름은 어떻게 되나요?</summary><p>본인 확인에만 사용하며 확인 담당자 외에는 열람할 수 없습니다. 확정 결과 공개 후 즉시 파기합니다.</p></details>
+    <details><summary>투표 결과는 언제 볼 수 있나요?</summary><p>투표 기간에는 참여율만 공개합니다. 12. 18. 마감 직후 잠정 결과를, 학적 확인을 마친 뒤 확정 결과를 이 페이지에 공개합니다.</p></details>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">언남고등학교 생활인권부 · 문의 ☎ <a href="tel:02-6219-7440">02-6219-7440</a></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="in">
+  <h3 id="mTitle">투표 내용을 확인해 주세요</h3>
+  <div id="mBody"></div>
+  <p class="warn small">제출 후에는 바꿀 수 없습니다. 실명이 아니거나 오타가 있으면 반영되지 않습니다.</p>
+  <div class="btns"><button class="btn ghost" id="mNo">다시 고치기</button><button class="btn acc" id="mYes">제출하기</button></div>
+</div></div>
+
+
+
+<script>
+{
+const VOTE_START=new Date('2026-12-16T00:00:00+09:00'),VOTE_END=new Date('2026-12-18T23:59:59+09:00');
+const W={p:.4,s:.3,t:.3};
+const OP_START='2026-12-03'; // 가정통신문 발송일 — 의견 수렴 기간(OP_DAYS일)이 자동 계산됩니다
+const OP_DAYS=6;
+const md=d=>`${d.getMonth()+1}. ${d.getDate()}.(${'일월화수목금토'[d.getDay()]})`;
+function opLabel(){if(!OP_START)return '가정통신문 발송일부터 '+OP_DAYS+'일';const a=new Date(OP_START+'T00:00:00+09:00'),b=new Date(a);b.setDate(a.getDate()+OP_DAYS-1);return md(a)+' ~ '+md(b)}
+function autoPhase(){const n=new Date();if(n>VOTE_END)return 'closed';if(n>=VOTE_START)return 'vote';if(OP_START){const a=new Date(OP_START+'T00:00:00+09:00'),b=new Date(a);b.setDate(a.getDate()+OP_DAYS);if(n>=b)return 'wait'}return 'opinion'}
+const G={s:{n:'학생',ico:'🎒',c:'var(--s)',hint:'학번과 이름을 입력해 주세요'},p:{n:'학부모',ico:'🏠',c:'var(--p)',hint:'자녀 학년·반·이름과 보호자 이름을 입력해 주세요'},t:{n:'교직원',ico:'🏫',c:'var(--t)',hint:'이름을 입력해 주세요'}};
+const ROSTER={s:840,p:840,t:75}; // 예시 재적 인원
+const DEMO={s:{y:120,n:380},p:{y:410,n:150},t:{y:55,n:8}}; // 예시 수치
+const votes={s:{y:0,n:0},p:{y:0,n:0},t:{y:0,n:0}};const used={s:new Set(),p:new Set(),t:new Set()};
+const q=location.search.replace('?','');
+let who=['s','p','t'].includes(q)?q:'';
+let phase=autoPhase();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=x=>Math.round(x*1000)/10;
+
+function dday(){const d=Math.ceil((VOTE_START-new Date())/864e5);return d>0?d:0}
+function hero(){
+  const d=dday();
+  const m={opinion:['지금은 의견 수렴 기간입니다','D-'+d,'투표까지 '+d+'일 남았습니다','의견 제출은 '+opLabel()+', 투표는 받으신 같은 링크로 합니다.'],
+    wait:['의견 수렴이 마감되었습니다','D-'+d,'투표까지 '+d+'일 남았습니다','투표 시작일 아침에 같은 링크를 다시 보내 드립니다.'],
+    vote:['찬반투표 진행 중','투표 중','12. 18.(금) 자정까지','받으신 링크에서 지금 바로 투표하세요.'],
+    closed:['투표가 마감되었습니다','마감','잠정 결과 공개','학적 확인 후 확정 결과를 공개합니다.'],
+    final:['확정 결과가 공개되었습니다','확정','최종 결과 공개','결과는 학교운영위원회 심의 자료로 쓰입니다.']}[phase];
+  $('nowChip').textContent=m[0];$('bD').textContent=m[1];$('bT').textContent=m[2];$('bN').textContent=m[3];
+  const op=phase==='opinion';$('opBtn').toggleAttribute('disabled',!op);$('opBtn').classList.toggle('pri',op);$('opBtn').classList.toggle('ghost',!op);
+  $('opBtn').onclick=e=>{if(!op)e.preventDefault()};$('opBtn').textContent=op?'의견 제출하기 (구글폼)':'의견 수렴이 마감되었습니다';
+}
+function steps(){
+  const S=[['opinion',opLabel(),'개정(안) 3주체 의견 수렴','학생·학부모·교직원'],['wait','12. 9. ~ 12. 15.','의견 반영 · 최종(안) 마련','제·개정 위원회'],['vote','12. 16.(수)~18.(금)','스마트폰 수거 찬반투표','학생·학부모·교직원',1],['closed','12. 18. 이후','학적 확인 · 확정 결과 공개','생활인권부'],['final','2026. 12.~2027. 2.','학교발전협의회(제·개정 및 세부 실행 방안 논의), 최종(안) 3일 이상 사전 예고 후 학교운영위원회 심의','학교발전협의회 · 학교운영위원회'],['x','2027. 2.','학교규정 개정 확정 및 공포','학교장'],['x','2027. 2.','시행 안내 및 준비','생활인권부'],['x','2027. 3. 2.~','시행','2027학년도부터 적용']];
+  $('steps').innerHTML=S.map(s=>`<li class="${s[4]?'v ':''}${s[0]===phase?'on':''}"><time>${s[1]}</time><span><b>${s[2]}</b>${s[0]===phase?' <span class="tag'+(s[4]?' v':'')+'">지금</span>':''}<span class="who">${s[3]}</span></span></li>`).join('');
+}
+function head(g){return `<div class="vhead" style="background:${G[g].c}">${G[g].ico} ${G[g].n}용 투표<small>이 화면은 ${G[g].n}용입니다. ${Object.keys(G).filter(k=>k!==g).map(k=>G[k].n).join('·')} 분들은 각자 구분에 맞는 링크로 참여해 주세요.</small></div>`}
+const opts=(a,b,suf)=>Array.from({length:b-a+1},(_,i)=>`<option value="${a+i}">${a+i}${suf}</option>`).join('');
+function fields(g){
+  if(g==='s')return `<label for="f1">학번 (5자리, 예: 10315)</label><input id="f1" inputmode="numeric" maxlength="5" autocomplete="off"><label for="f2">이름</label><input id="f2" autocomplete="off">`;
+  if(g==='p')return `<div class="row2"><div><label for="f3">자녀 학년</label><select id="f3">${opts(1,3,'학년')}</select></div><div><label for="f4">자녀 반</label><select id="f4">${opts(1,12,'반')}</select></div></div><label for="f1">자녀 이름</label><input id="f1" autocomplete="off"><label for="f2">보호자(본인) 이름</label><input id="f2" autocomplete="off"><p class="small" style="margin-top:10px">학부모 투표는 <b>자녀 1명당 1표</b>입니다. 자녀가 2명 이상이면 자녀별로 각각 투표해 주세요. 한 자녀에 대해 보호자 중 <b>한 분만</b> 투표하실 수 있습니다.</p>`;
+  return `<label for="f2">이름</label><input id="f2" autocomplete="off">`;
+}
+let choice=null,pending=null;
+function voteArea(){
+  const A=$('voteArea');
+  if(!who){A.innerHTML=`<div class="card"><p><b>투표는 받으신 링크로 참여해 주세요.</b></p><p class="mut">학생용·학부모용·교직원용 링크가 학교 문자, 담임교사, 메신저로 발송됩니다.</p></div>`;return}
+  let body;
+  if(phase==='opinion'||phase==='wait')body=`<p><b>투표는 12. 16.(수)에 열립니다.</b></p><p class="mut">지금 열어 보신 이 링크 그대로 투표하시면 됩니다. 시작일 아침에 다시 안내해 드립니다.</p>${fields(who).replace(/<input/g,'<input disabled').replace(/<select/g,'<select disabled')}<div class="yn"><button disabled>찬성</button><button disabled>반대</button></div>`;
+  else if(phase==='vote')body=`<p class="warn">반드시 실명으로 정확히 입력해 주세요. 가명·오타·중복 투표는 학적 확인 후 집계에서 제외됩니다.</p>${fields(who)}<p style="margin-top:16px"><b>스마트폰 수거 개정(안)에 찬성하십니까?</b> <a href="#draft" class="small">개정안 다시 보기</a></p><div class="yn"><button id="yY" aria-pressed="false">찬성</button><button id="yN" aria-pressed="false">반대</button></div><div class="err" id="err"></div><button class="btn acc" style="width:100%;margin-top:8px" id="go">투표하기</button><p class="small mut" style="margin-top:12px">입력하신 정보는 본인 확인에만 사용되며, 확인 담당자 외에는 열람할 수 없고 확정 결과 공개 후 즉시 파기됩니다.</p>`;
+  else body=`<p><b>투표가 마감되었습니다.</b></p><p class="mut">결과는 아래에서 확인하실 수 있습니다.</p>`;
+  A.innerHTML=`<div class="vbox">${head(who)}<div class="vbody">${body}</div></div>`;
+  if(phase==='vote'){choice=null;
+    const set=v=>{choice=v;$('yY').setAttribute('aria-pressed',v==='y');$('yN').setAttribute('aria-pressed',v==='n')};
+    $('yY').onclick=()=>set('y');$('yN').onclick=()=>set('n');$('go').onclick=check}
+}
+const NAME=/^[가-힣]{2,5}$/;
+function check(){
+  const e=$('err'),v=id=>($(id)?.value||'').replace(/\s/g,'');let key,info;
+  const n2=v('f2');
+  if(who==='s'){const sn=v('f1');if(!/^[1-3](0[1-9]|1[0-5])(0[1-9]|[1-4][0-9])$/.test(sn))return e.textContent='학번 5자리를 정확히 입력해 주세요. (예: 1학년 3반 15번 → 10315)';
+    if(!NAME.test(n2))return e.textContent='이름은 한글 2~5자 실명으로 입력해 주세요.';key=sn;info=`학번 ${sn} · ${n2}`}
+  else if(who==='p'){const c=v('f1');if(!NAME.test(c))return e.textContent='자녀 이름을 한글 실명으로 입력해 주세요.';if(!NAME.test(n2))return e.textContent='보호자 이름을 한글 실명으로 입력해 주세요.';
+    key=$('f3').value+'-'+$('f4').value+'-'+c;info=`자녀 ${$('f3').value}학년 ${$('f4').value}반 ${c} · 보호자 ${n2}`}
+  else{if(!NAME.test(n2))return e.textContent='이름은 한글 2~5자 실명으로 입력해 주세요.';key=n2;info=n2}
+  if(!choice)return e.textContent='찬성 또는 반대를 선택해 주세요.';
+  if(used[who].has(key))return e.innerHTML='이미 투표가 완료된 정보입니다.<br>본인이 투표하지 않았다면 생활인권부(☎ 02-6219-7440)로 알려 주세요.';
+  e.textContent='';pending={key};
+  $('mBody').innerHTML=`<p>${esc(G[who].n)} · ${esc(info)}</p><p class="big" style="color:${choice==='y'?'var(--main)':'var(--acc)'}">${choice==='y'?'찬성':'반대'}</p><p>위 이름이 <b>실명</b>이 맞습니까?</p>`;
+  $('modal').classList.add('show');$('mYes').focus();
+}
+$('mNo').onclick=()=>$('modal').classList.remove('show');
+$('mYes').onclick=()=>{used[who].add(pending.key);votes[who][choice]++;$('modal').classList.remove('show');
+  $('voteArea').querySelector('.vbody').innerHTML=`<div class="done"><div class="ok">✅</div><h3>투표가 완료되었습니다</h3><p class="mut">참여해 주셔서 감사합니다. 결과는 12. 18. 마감 후 공개됩니다.</p>${who==='p'?'<button class="btn ghost" id="again">다른 자녀로 한 번 더 투표하기</button>':''}</div>`;
+  if($('again'))$('again').onclick=voteArea;stats()};
+function stats(){
+  const S=$('statArea');const live=phase==='vote'||phase==='opinion'||phase==='wait';
+  if(live){S.innerHTML=`<h3>주체별 참여율</h3><p class="small mut">투표 기간에는 참여율만 공개합니다. 찬반 결과는 마감 후 공개됩니다.</p><div class="bars">${['s','p','t'].map(g=>{const c=votes[g].y+votes[g].n,r=Math.min(1,c/ROSTER[g]);return `<div class="bar"><div class="lab"><span>${G[g].ico} ${G[g].n}</span><span>${pct(r)}% <span class="mut small">(${c}명)</span></span></div><div class="tr"><i style="width:${pct(r)}%;background:${G[g].c}"></i></div></div>`}).join('')}</div><p class="small mut" style="margin-top:10px">시안의 재적 인원(학생 840, 학부모 840, 교직원 75)은 예시입니다.</p>`;return}
+  const d=['s','p','t'].map(g=>votes[g].y+votes[g].n?votes[g]:DEMO[g]);const R={};['s','p','t'].forEach((g,i)=>R[g]=d[i].y/(d[i].y+d[i].n));
+  const yes=W.p*R.p+W.s*R.s+W.t*R.t;
+  S.innerHTML=`<h3>${phase==='final'?'확정 결과':'잠정 결과'} <span class="tag ${phase==='final'?'':'v'}">${phase==='final'?'학적 확인 완료':'학적 확인 전'}</span></h3>
+  <p class="mut small">반영 비율 적용: 학부모 40% + 학생 30% + 교직원 30%</p>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;margin:12px 0"><div><div class="mut small">찬성 환산</div><div class="big" style="color:var(--main)">${pct(yes)}%</div></div><div><div class="mut small">반대 환산</div><div class="big" style="color:var(--acc)">${pct(1-yes)}%</div></div></div>
+  <div class="bars">${['p','s','t'].map(g=>{const i=['s','p','t'].indexOf(g);return `<div class="bar"><div class="lab"><span>${G[g].ico} ${G[g].n} <span class="mut small">(${W[g]*100}%)</span></span><span>찬성 ${pct(R[g])}% · 반대 ${pct(1-R[g])}%</span></div><div class="yesno"><i style="width:${pct(R[g])}%;background:var(--main)"></i><i style="width:${pct(1-R[g])}%;background:var(--acc)"></i></div><div class="small mut">${d[i].y+d[i].n}명 참여</div></div>`}).join('')}</div>
+  ${phase==='final'?'<p class="small" style="margin-top:12px">무효표(가명·오타·중복) <b>○건</b> 제외</p>':''}<p class="small mut" style="margin-top:8px">시안의 결과 수치는 예시입니다.</p>`;
+}
+function survey(){
+  const D=[['교복 착용 필요성',[['학생',77,15,8],['학부모',24,15,62],['교직원',5,10,85]]],['스마트폰 수거 필요성',[['학생',81,14,5],['학부모',12,15,74],['교직원',5,15,80]]]];
+  $('svy').innerHTML=D.map(([t,rows])=>`<h4>${t}</h4>`+rows.map(r=>`<div class="r"><span>${r[0]}</span><div class="st" role="img" aria-label="${r[0]} 불필요 ${r[1]}%, 보통 ${r[2]}%, 필요 ${r[3]}%"><i style="flex:${r[1]};background:var(--acc)">${r[1]>=9?r[1]+'%':''}</i><i style="flex:${r[2]};background:#b8c2d4;color:#17202c">${r[2]>=9?r[2]+'%':''}</i><i style="flex:${r[3]};background:var(--main)">${r[3]>=9?r[3]+'%':''}</i></div></div>`).join('')).join('');
+}
+function render(){$('opPeriod').textContent=opLabel();hero();steps();voteArea();stats()}
+survey();render();
+}
+</script>
+</body>
+</html>
