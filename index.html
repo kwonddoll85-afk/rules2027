@@ -136,7 +136,7 @@ table.ct td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}t
 
 <div class="top"><span><b>언남고등학교</b> 생활인권부</span><span>2027학년도 학생생활규정 개정 안내</span></div>
 <nav class="scroll" aria-label="섹션 이동">
-  <a href="#why">취지</a><a href="#history">경과</a><a href="#schedule">일정</a><a href="#draft">개정안</a><a href="#opinion">의견 제출</a><a href="#vote" class="vote">찬반투표</a>
+  <a href="#why">취지</a><a href="#history">경과</a><a href="#schedule">일정</a><a href="#draft">개정안</a><a href="#opinion" id="navOp">의견 제출</a><a href="#vote" class="vote" id="navVote">찬반투표</a>
 </nav>
 
 <section class="band hero">
@@ -302,7 +302,7 @@ table.ct td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}t
 
 <section class="band" id="opinion" style="background:var(--soft)">
   <div class="wrap">
-    <h2>⑤ 의견 제출</h2>
+    <h2 id="opH">⑤ 의견 제출</h2>
     <p id="opText"><b>기간: <span id="opPeriod">12. 3.(목) ~ 12. 8.(화)</span></b><br>개정(안)을 더 다듬기 위한 <b>보완 의견</b>을 받습니다. 학교지정복과 상·벌점표는 '개정(안)대로 좋음' 또는 '보완 의견 있음'을 고르고, 스마트폰 수거는 제출·보관·반환 등 운영 방법에 대한 의견을 적어 주세요. 법령 정비 사항에 대한 의견은 '기타 의견'에 적어 주세요.</p>
     <p class="small mut">※ 스마트폰 수거 <b>찬반</b>은 12. 16.(수)~18.(금)에 이 페이지에서 별도 투표로 진행합니다.</p>
     <p class="warn">실명으로 작성해 주세요. 제출된 의견은 공개되지 않으며 제·개정 위원회만 열람합니다. 비방·욕설이 담긴 의견은 검토에서 제외됩니다.</p>
@@ -451,16 +451,25 @@ function survey(){
   const D=[['교복 착용 필요성',[['학생',77,15,8],['학부모',24,15,62],['교직원',5,10,85]]],['스마트폰 수거 필요성',[['학생',81,14,5],['학부모',12,15,74],['교직원',5,15,80]]]];
   $('svy').innerHTML=D.map(([t,rows])=>`<h4>${t}</h4>`+rows.map(r=>`<div class="r"><span>${r[0]}</span><div class="st" role="img" aria-label="${r[0]} 불필요 ${r[1]}%, 보통 ${r[2]}%, 필요 ${r[3]}%"><i style="flex:${r[1]};background:var(--acc)">${r[1]>=9?r[1]+'%':''}</i><i style="flex:${r[2]};background:#b8c2d4;color:#17202c">${r[2]>=9?r[2]+'%':''}</i><i style="flex:${r[3]};background:var(--main)">${r[3]>=9?r[3]+'%':''}</i></div></div>`).join('')).join('');
 }
-const voteSec=$('vote'),heroSec=document.querySelector('.hero'),voteHome=voteSec.nextElementSibling;
+const FORM='https://forms.gle/yr7zDPdNLCB9Q6bk6';
+const voteSec=$('vote'),opSec=$('opinion'),heroSec=document.querySelector('.hero');
+const voteAnchor=document.createComment('vote'),opAnchor=document.createComment('opinion');voteSec.after(voteAnchor);opSec.after(opAnchor);
 function layout(){
-  const top=phase==='vote'||phase==='closed'||phase==='final';
-  if(top&&voteSec.nextElementSibling!==heroSec)heroSec.before(voteSec);
-  if(!top&&voteSec.nextElementSibling!==voteHome)voteHome.before(voteSec);
-  voteSec.style.background=top?'var(--soft)':'';
-  $('voteH').textContent=phase==='vote'?'📮 스마트폰 수거 찬반투표':top?'📊 스마트폰 수거 찬반투표 결과':'⑥ 스마트폰 수거 찬반투표';
-  $('voteTopNote').hidden=!top;
+  const voteTop=phase==='vote'||phase==='closed'||phase==='final',opTop=phase==='opinion';
+  if(voteTop)heroSec.before(voteSec);else voteAnchor.before(voteSec);
+  if(opTop)heroSec.after(opSec);else opAnchor.before(opSec);
+  voteSec.hidden=!voteTop;$('navVote').hidden=!voteTop;
+  voteSec.style.background=voteTop?'var(--soft)':'';
+  opSec.style.background=opTop?'var(--accs)':'var(--soft)';
+  $('navOp').classList.toggle('vote',opTop);
+  $('opH').textContent=opTop?'✍️ 지금 의견을 받고 있습니다':'⑤ 의견 제출';
+  $('voteH').textContent=phase==='vote'?'📮 스마트폰 수거 찬반투표':'📊 스마트폰 수거 찬반투표 결과';
+  $('voteTopNote').hidden=!voteTop;
   const b=heroSec.querySelector('.btns');
-  b.innerHTML=phase==='vote'?'<a class="btn acc" href="#vote">지금 투표하기</a><a class="btn ghost" href="#draft">개정안 보기</a>':top?'<a class="btn pri" href="#vote">결과 보기</a><a class="btn ghost" href="#draft">개정안 보기</a>':'<a class="btn pri" href="#draft">개정안 보기</a><a class="btn ghost" href="#opinion">의견 제출하기</a>';
+  b.innerHTML=phase==='vote'?'<a class="btn acc" href="#vote">지금 투표하기</a><a class="btn ghost" href="#draft">개정안 보기</a>'
+   :voteTop?'<a class="btn pri" href="#vote">결과 보기</a><a class="btn ghost" href="#draft">개정안 보기</a>'
+   :opTop?`<a class="btn acc" href="${FORM}" target="_blank" rel="noopener">의견 제출하기 (구글폼)</a><a class="btn ghost" href="#draft">개정안 보기</a>`
+   :'<a class="btn pri" href="#draft">개정안 보기</a>';
 }
 function render(){$('opPeriod').textContent=opLabel();layout();hero();steps();voteArea();stats()}
 survey();render();
