@@ -303,7 +303,7 @@ table.ct td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}t
 <section class="band" id="opinion" style="background:var(--soft)">
   <div class="wrap">
     <h2 id="opH">⑤ 의견 제출</h2>
-    <p id="opText"><b>기간: <span id="opPeriod">12. 3.(목) ~ 12. 8.(화)</span></b><br>개정(안)을 더 다듬기 위한 <b>보완 의견</b>을 받습니다. 학교지정복과 상·벌점표는 '개정(안)대로 좋음' 또는 '보완 의견 있음'을 고르고, 스마트폰 수거는 제출·보관·반환 등 운영 방법에 대한 의견을 적어 주세요. 법령 정비 사항에 대한 의견은 '기타 의견'에 적어 주세요.</p>
+    <p id="opText"><b>기간: <span id="opPeriod">12. 3.(목) ~ 12. 15.(화)</span> <span class="tag v">기간 연장</span></b><br>개정(안)을 더 다듬기 위한 <b>보완 의견</b>을 받습니다. 학교지정복과 상·벌점표는 '개정(안)대로 좋음' 또는 '보완 의견 있음'을 고르고, 스마트폰 수거는 제출·보관·반환 등 운영 방법에 대한 의견을 적어 주세요. 법령 정비 사항에 대한 의견은 '기타 의견'에 적어 주세요.</p>
     <p class="small mut">※ 스마트폰 수거 <b>찬반</b>은 12. 16.(수)~18.(금)에 이 페이지에서 별도 투표로 진행합니다.</p>
     <p class="warn">실명으로 작성해 주세요. 제출된 의견은 공개되지 않으며 제·개정 위원회만 열람합니다. 비방·욕설이 담긴 의견은 검토에서 제외됩니다.</p>
     <div class="btns"><a class="btn pri" id="opBtn" href="https://forms.gle/yr7zDPdNLCB9Q6bk6" target="_blank" rel="noopener">의견 제출하기 (구글폼)</a></div>
@@ -347,7 +347,7 @@ table.ct td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}t
 const VOTE_START=new Date('2026-12-16T00:00:00+09:00'),VOTE_END=new Date('2026-12-18T23:59:59+09:00');
 const W={p:.4,s:.3,t:.3};
 const OP_START='2026-12-03'; // 가정통신문 발송일 — 의견 수렴 기간(OP_DAYS일)이 자동 계산됩니다
-const OP_DAYS=6;
+const OP_DAYS=13; // 12. 15.까지 연장
 const ROSTER={s:null,p:null,t:null}; // 재적 인원(숫자)을 넣으면 참여율(%)이 함께 표시됩니다
 const PHONE='02-6219-7440';
 firebase.initializeApp({apiKey:"AIzaSyB-qY0sxRL1jgdD9GjOCHJH6SKGMQcHvp8",authDomain:"eonnam-rules-2027.firebaseapp.com",databaseURL:"https://eonnam-rules-2027-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"eonnam-rules-2027",storageBucket:"eonnam-rules-2027.firebasestorage.app",messagingSenderId:"46006532841",appId:"1:46006532841:web:54a3cd265f3a7b1988ce78"});
@@ -369,7 +369,7 @@ const pct=x=>Math.round(x*1000)/10;
 function dday(){const d=Math.ceil((VOTE_START-new Date())/864e5);return d>0?d:0}
 function hero(){
   const d=dday();
-  const m={opinion:['지금은 의견 수렴 기간입니다','D-'+d,'투표까지 '+d+'일 남았습니다','의견 제출은 '+opLabel()+', 투표는 받으신 같은 링크로 합니다.'],
+  const m={opinion:['의견 수렴 기간이 12. 15.(화)까지 연장되었습니다','D-'+d,'투표까지 '+d+'일 남았습니다','의견 제출은 '+opLabel()+', 투표는 받으신 같은 링크로 합니다.'],
     wait:['의견 수렴이 마감되었습니다','D-'+d,'투표까지 '+d+'일 남았습니다','투표 시작일 아침에 같은 링크를 다시 보내 드립니다.'],
     vote:['찬반투표 진행 중','투표 중','12. 18.(금) 자정까지','받으신 링크에서 지금 바로 투표하세요.'],
     closed:['투표가 마감되었습니다','마감',results?'잠정 결과 공개':'집계 중입니다','학적 확인 후 확정 결과를 공개합니다.'],
@@ -379,7 +379,7 @@ function hero(){
   $('opBtn').onclick=e=>{if(!op)e.preventDefault()};$('opBtn').textContent=op?'의견 제출하기 (구글폼)':'의견 수렴이 마감되었습니다';
 }
 function steps(){
-  const S=[['opinion',opLabel(),'개정(안) 3주체 의견 수렴','학생·학부모·교직원'],['wait','12. 9. ~ 12. 15.','의견 반영 · 최종(안) 마련','제·개정 위원회'],['vote','12. 16.(수)~18.(금)','스마트폰 수거 찬반투표','학생·학부모·교직원',1],['closed','12. 18. 이후','학적 확인 · 확정 결과 공개','생활인권부'],['final','2026. 12.~2027. 2.','학교발전협의회(제·개정 및 세부 실행 방안 논의), 최종(안) 3일 이상 사전 예고 후 학교운영위원회 심의','학교발전협의회 · 학교운영위원회'],['x','2027. 2.','학교규정 개정 확정 및 공포','학교장'],['x','2027. 2.','시행 안내 및 준비','생활인권부'],['x','2027. 3. 2.~','시행','2027학년도부터 적용']];
+  const S=[['opinion',opLabel(),'개정(안) 3주체 의견 수렴','학생·학부모·교직원'],['vote','12. 16.(수)~18.(금)','스마트폰 수거 찬반투표','학생·학부모·교직원',1],['closed','12. 18. 이후','학적 확인 · 확정 결과 공개','생활인권부'],['final','2026. 12.~2027. 2.','학교발전협의회(제·개정 및 세부 실행 방안 논의), 최종(안) 3일 이상 사전 예고 후 학교운영위원회 심의','학교발전협의회 · 학교운영위원회'],['x','2027. 2.','학교규정 개정 확정 및 공포','학교장'],['x','2027. 2.','시행 안내 및 준비','생활인권부'],['x','2027. 3. 2.~','시행','2027학년도부터 적용']];
   $('steps').innerHTML=S.map(s=>`<li class="${s[4]?'v ':''}${s[0]===phase?'on':''}"><time>${s[1]}</time><span><b>${s[2]}</b>${s[0]===phase?' <span class="tag'+(s[4]?' v':'')+'">지금</span>':''}<span class="who">${s[3]}</span></span></li>`).join('');
 }
 function head(g){return `<div class="vhead" style="background:${G[g].c}">${G[g].ico} ${G[g].n}용 투표${TEST?' · 테스트':''}<small>이 화면은 ${G[g].n}용입니다. ${Object.keys(G).filter(k=>k!==g).map(k=>G[k].n).join('·')} 분들은 각자 구분에 맞는 링크로 참여해 주세요.</small></div>`}
@@ -462,7 +462,7 @@ function layout(){
   voteSec.style.background=voteTop?'var(--soft)':'';
   opSec.style.background=opTop?'var(--accs)':'var(--soft)';
   $('navOp').classList.toggle('vote',opTop);
-  $('opH').textContent=opTop?'✍️ 지금 의견을 받고 있습니다':'⑤ 의견 제출';
+  $('opH').textContent=opTop?'✍️ 지금 의견을 받고 있습니다 (12. 15.까지 연장)':'⑤ 의견 제출';
   $('voteH').textContent=phase==='vote'?'📮 스마트폰 수거 찬반투표':'📊 스마트폰 수거 찬반투표 결과';
   $('voteTopNote').hidden=!voteTop;
   const b=heroSec.querySelector('.btns');
